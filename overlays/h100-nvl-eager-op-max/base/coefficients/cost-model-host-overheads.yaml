@@ -1,0 +1,294 @@
+kind: CoefficientSet
+name: cost-model-host-overheads
+coefficients:
+- host_admission_per_request:
+    value: 40000.0
+    units: us_per_request
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 1226cbf6d263677d0a3a56d37b914386fc4cd9b945eccdf96b038c6b0299d521
+    sources:
+    - kind: discussion
+      cite: SemiAnalysis InferenceX concurrency-1 absolutes, used for the MAGNITUDE only; see the provenance
+        caveat below
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_admission_per_request (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_admission_per_request.
+- host_admission_per_request:
+    value: 40000.0
+    units: us_per_request
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 633f073b5ee057417583d09b720db20df2545a8ff841c478d713743fc6bbe40a
+    sources:
+    - kind: discussion
+      cite: SemiAnalysis InferenceX concurrency-1 absolutes (vLLM), carried to SGLang's host code where
+        SGLang has no measurement of its own; the B300 measurement below agrees
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_admission_per_request (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_admission_per_request.
+- host_admission_per_request:
+    value: 0.0
+    units: us_per_request
+    method: not_charged
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 1226cbf6d263677d0a3a56d37b914386fc4cd9b945eccdf96b038c6b0299d521
+    - 633f073b5ee057417583d09b720db20df2545a8ff841c478d713743fc6bbe40a
+    sources:
+    - kind: discussion
+      cite: 'validator/testdata/anchors/v41_frontend_bench.json: diagnosis/frontend/bench_frontend.py
+        (sha256 338a7feffa10): median of 5 timings per step of json.loads of the chat request body, vLLM
+        v0.31.0 deepseek_v41_encoding.encode_messages (verbatim, thinking_mode=thinking), HF tokenizers
+        encode with the DeepSeek-V4.1 tokenizer.json @5254448, sha256 over pickled (parent, 64-token block);
+        synthetic conversations of random vocabulary ids (seed 42)'
+      role: primary
+    rationale: Carried as not_charged from stock H100 SXM5 host_admission_per_request.
+- host_admission_per_token:
+    value: 0.35
+    units: us_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 1226cbf6d263677d0a3a56d37b914386fc4cd9b945eccdf96b038c6b0299d521
+    - 633f073b5ee057417583d09b720db20df2545a8ff841c478d713743fc6bbe40a
+    sources:
+    - kind: discussion
+      cite: BLIS trained-physics (removed; git 2dcf24014edd) queueing (alpha_1 = a per-input-token term
+        in a fitted queueing form), used as an order-of-magnitude anchor only
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_admission_per_token (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_admission_per_token.
+- host_admission_per_token:
+    value: 2.67
+    units: us_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 1226cbf6d263677d0a3a56d37b914386fc4cd9b945eccdf96b038c6b0299d521
+    - 633f073b5ee057417583d09b720db20df2545a8ff841c478d713743fc6bbe40a
+    sources:
+    - kind: discussion
+      cite: 'validator/testdata/anchors/v41_frontend_bench.json: diagnosis/frontend/bench_frontend.py
+        (sha256 338a7feffa10): median of 5 timings per step of json.loads of the chat request body, vLLM
+        v0.31.0 deepseek_v41_encoding.encode_messages (verbatim, thinking_mode=thinking), HF tokenizers
+        encode with the DeepSeek-V4.1 tokenizer.json @5254448, sha256 over pickled (parent, 64-token block);
+        synthetic conversations of random vocabulary ids (seed 42)'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_admission_per_token (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_admission_per_token.
+- host_admission_per_token_rust_frontend:
+    value: 0.267
+    units: us_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 1226cbf6d263677d0a3a56d37b914386fc4cd9b945eccdf96b038c6b0299d521
+    - 633f073b5ee057417583d09b720db20df2545a8ff841c478d713743fc6bbe40a
+    sources:
+    - kind: discussion
+      cite: 'crusoecloud/fastokens 7923de6c76753347d4090c444e22f6c95a15f01b README.md (blob e0bb3b7811029d8c7d7f97823ad179c87cc9a715):
+        ''on average achieves a 10x+ faster tokenization compared to the tokenizers library'''
+      role: primary
+    - kind: discussion
+      cite: 'vllm-project/vllm#47583 benchmark: DeepSeek-V3 tokenizer cold encode 35.66 ms at 32K, 160.40
+        ms at 128K tokens'
+      role: supporting
+    - kind: discussion
+      cite: 'validator/testdata/anchors/v41_rust_frontend_ttft_bound.json: client TTFT and prompt-length
+        percentiles of the H200 DeepSeek-V4.1-Flash rows that ran this frontend (InferenceX run 42341901521,
+        development split validation); an upper bound of 1.09 us/token, not a derivation'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_admission_per_token_rust_frontend
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_admission_per_token_rust_frontend.
+- host_output_token:
+    value: 45.9
+    units: us_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 1226cbf6d263677d0a3a56d37b914386fc4cd9b945eccdf96b038c6b0299d521
+    - 633f073b5ee057417583d09b720db20df2545a8ff841c478d713743fc6bbe40a
+    sources:
+    - kind: discussion
+      cite: BLIS trained-physics (removed; git 2dcf24014edd) output_token_processing = 45.907545 (fitted
+        on H100 against a different step-time form), used as an order-of-magnitude anchor only
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_output_token (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_output_token.
+- host_completion:
+    value: 777.3
+    units: us_per_request
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 1226cbf6d263677d0a3a56d37b914386fc4cd9b945eccdf96b038c6b0299d521
+    - 633f073b5ee057417583d09b720db20df2545a8ff841c478d713743fc6bbe40a
+    sources:
+    - kind: discussion
+      cite: BLIS trained-physics (removed; git 2dcf24014edd) post_decode_fixed = 777.3455 (fitted on H100
+        against a different step-time form), used as an order-of-magnitude anchor only
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_completion (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_completion.
+- host_launch_eager_per_layer:
+    value: 7.0
+    units: us_per_layer
+    method: assumed
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 83cd605daf97a2ed4d96602bb5b26435e0c60586da3922a3a503cad2a0415776
+    - ddea61b29bbff8a0106f156182383a143609b269ca1c4db051b6508b019e6dc4
+    sources:
+    - kind: vendor_doc
+      cite: CUDA kernel launch overhead is conventionally quoted at 5-10 us for an eager launch; no measurement
+        of vLLM's per-layer launch count is published
+      role: supporting
+    rationale: Stock eager launch baseline (7.0 us) for H100 NVL; replaced by E1-op-abs or E2-op-abs overlays.
+- host_launch_eager_per_kernel:
+    value: 92.87
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 83cd605daf97a2ed4d96602bb5b26435e0c60586da3922a3a503cad2a0415776
+    - ddea61b29bbff8a0106f156182383a143609b269ca1c4db051b6508b019e6dc4
+    sources:
+    - kind: discussion
+      cite: 'an internal DeepSeek-V4.1-Flash H200 enforce-eager serving run''s report (not redistributed),
+        sha256 f250d35ee0fb; derived inputs in validator/testdata/anchors/v41_h200_enforce_eager_anchor.json:
+        mean ITL c1-c64'
+      role: primary
+    - kind: discussion
+      cite: 'validator/testdata/anchors/v41_kernel_eager_basis.json: the kernel''s own device time and
+        launch count for the anchor''s step, blis-latency-kernel 07ed4245beb80e1597393a629adf9adbbb4bf55a'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_launch_eager_per_kernel (method=transferred)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_launch_eager_per_kernel.
+- host_replay_graph_per_step:
+    value: 7.0
+    units: us_per_step
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 83cd605daf97a2ed4d96602bb5b26435e0c60586da3922a3a503cad2a0415776
+    - ddea61b29bbff8a0106f156182383a143609b269ca1c4db051b6508b019e6dc4
+    sources:
+    - kind: vendor_doc
+      cite: CUDA graph replay is conventionally quoted at 5-10 us for the whole graph; no vLLM-specific
+        measurement is published
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_replay_graph_per_step (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_replay_graph_per_step.
+- host_launch_per_kernel:
+    value: 3.2
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 83cd605daf97a2ed4d96602bb5b26435e0c60586da3922a3a503cad2a0415776
+    - ddea61b29bbff8a0106f156182383a143609b269ca1c4db051b6508b019e6dc4
+    sources:
+    - kind: discussion
+      cite: 'Residual of two published Granite-5 capacity runs against this cost model: H200 8x TP=8 at
+        8257-token context (measured ITL 6.02 ms) and H100 8x TP=8 at 707-token context (measured ITL
+        6.13 ms), both at one concurrent request'
+      role: primary
+    - kind: vendor_doc
+      cite: CUDA kernel dispatch inside a captured graph is conventionally quoted at 2-3 us per launch
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_launch_per_kernel (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_launch_per_kernel.

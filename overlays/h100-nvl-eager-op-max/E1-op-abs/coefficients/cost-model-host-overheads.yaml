@@ -1,0 +1,45 @@
+kind: CoefficientSet
+name: cost-model-host-overheads
+coefficients:
+- host_launch_eager_per_layer:
+    value: 23.464
+    units: us_per_layer
+    method: assumed
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 83cd605daf97a2ed4d96602bb5b26435e0c60586da3922a3a503cad2a0415776
+    - ddea61b29bbff8a0106f156182383a143609b269ca1c4db051b6508b019e6dc4
+    sources:
+    - kind: discussion
+      role: primary
+      cite: Opt-in E1-op-abs eager local launch tariff calibrated on Qwen2.5-7B-Instruct (H100 NVL, per-op
+        max composition).
+    rationale: E1-op-abs eager local launch tariff (23.464 us) for per-op max composition (BLIS_PRIVATE_EAGER_COMPOSITION=op)
+      on H100 NVL.
+- host_launch_eager_per_all_reduce_flashinfer_trtllm:
+    value: 124.519
+    units: us_per_transfer
+    method: assumed
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      host_cpu:
+      - x86
+      - grace
+    code_ids:
+    - 83cd605daf97a2ed4d96602bb5b26435e0c60586da3922a3a503cad2a0415776
+    - ddea61b29bbff8a0106f156182383a143609b269ca1c4db051b6508b019e6dc4
+    sources:
+    - kind: discussion
+      role: primary
+      cite: Opt-in E1-op-abs eager FlashInfer TRT-LLM all-reduce launch tariff calibrated on Qwen2.5-7B-Instruct
+        TP2 (H100 NVL, per-op max composition).
+    rationale: E1-op-abs eager FlashInfer TRT-LLM TP all-reduce tariff (124.519 us) for per-op max composition
+      (BLIS_PRIVATE_EAGER_COMPOSITION=op) on H100 NVL.

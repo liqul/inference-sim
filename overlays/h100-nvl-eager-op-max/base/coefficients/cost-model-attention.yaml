@@ -1,0 +1,471 @@
+kind: CoefficientSet
+name: cost-model-attention
+coefficients:
+- attention_decode_floor:
+    value: 14.5
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/attention/vllm/0.25.0/generation_attention_perf.parquet
+        (NVIDIA H100 80GB HBM3), 34818 full-attention points
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_floor (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_floor.
+- attention_decode_rate:
+    value: 2412000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/attention/vllm/0.25.0/generation_attention_perf.parquet
+        (NVIDIA H100 80GB HBM3), 34818 full-attention points
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_rate (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_rate.
+- attention_prefill_floor:
+    value: 19.5
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/attention/vllm/0.25.0/context_attention_perf.parquet
+        (NVIDIA H100 80GB HBM3), 27693 full-attention points
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_prefill_floor (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_prefill_floor.
+- attention_prefill_work_scale:
+    value: 0.4
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/attention/vllm/0.25.0/context_attention_perf.parquet
+        (NVIDIA H100 80GB HBM3), 27693 full-attention points
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_prefill_work_scale (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_prefill_work_scale.
+- attention_decode_floor_swa:
+    value: 15.0
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/attention/vllm/0.25.0/generation_attention_perf.parquet
+        (NVIDIA H100 80GB HBM3), 31,890 sliding-window decode points
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_floor_swa (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_floor_swa.
+- attention_decode_rate_swa:
+    value: 871000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/attention/vllm/0.25.0/generation_attention_perf.parquet
+        (NVIDIA H100 80GB HBM3), 31,890 sliding-window decode points
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_rate_swa (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_rate_swa.
+- attention_decode_floor_mla:
+    value: 14.5
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: blis-registry coefficients/cost-model-attention.yaml attention_decode_floor scoped to h100
+        (14.5 us), the measured attention-kernel decode floor for this part
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_floor_mla (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_floor_mla.
+- attention_decode_rate_mla:
+    value: 2747000
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/mla/vllm/0.30.0/mla_generation_module_perf.parquet
+        (NVIDIA H100 80GB HBM3), model deepseek-ai/DeepSeek-V3, latent width 576 elements (kv_lora_rank
+        512 + qk_rope_head_dim 64, from blis-catalog models/deepseek-v3/graph.yaml), lane FLASHMLA, 2208
+        points
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_rate_mla (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_rate_mla.
+- attention_decode_rate_sparse_mla:
+    value: 1105500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8 (64 query heads, the h64
+        kernel), 207 decode points
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_decode
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_rate_sparse_mla (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_rate_sparse_mla.
+- attention_decode_floor_block_index_scores:
+    value: 4.9
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_paged_mqa_logits_module_perf.parquet
+        (NVIDIA H100), vllm.utils.deep_gemm.fp8_fp4_paged_mqa_logits, DeepSeek-V4-Flash-FP8 and V4-Pro-FP8
+        (64 index heads, head_dim 128, FP8 keys), 414 decode points
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 model_executor/layers/sparse_attn_indexer.py, fp8_fp4_paged_mqa_logits decode
+        call
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_floor_block_index_scores
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_floor_block_index_scores.
+- attention_decode_rate_block_index_scores:
+    value: 2680000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_paged_mqa_logits_module_perf.parquet
+        (NVIDIA H100): fitted throughput 6.44 TB/s-equivalent at 132 B/key, above the 3.35 TB/s HBM peak'
+      role: upper_bound
+    - kind: model
+      cite: NVIDIA AISimulate systems/h100_sxm.yaml mem_bw_empirical_scaling_factor (hbm_derate)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_rate_block_index_scores
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_rate_block_index_scores.
+- attention_prefill_floor_sparse_mla:
+    value: 15.5
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8, 1642 prefill points
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_prefill
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_prefill_floor_sparse_mla (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_prefill_floor_sparse_mla.
+- attention_prefill_per_request_sparse_mla:
+    value: 1.325
+    units: us_per_request
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8, 1642 prefill points
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_prefill
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_prefill_per_request_sparse_mla
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_prefill_per_request_sparse_mla.
+- attention_prefill_per_token_sparse_mla:
+    value: 0.0571
+    units: us_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8, 1642 prefill points
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_prefill
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_prefill_per_token_sparse_mla
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_prefill_per_token_sparse_mla.
+- attention_prefill_rate_sparse_mla:
+    value: 3509505.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8, 1642 prefill points
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_prefill
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_prefill_rate_sparse_mla (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_prefill_rate_sparse_mla.
+- attention_prefill_floor_block_index_scores:
+    value: 4.7
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_paged_mqa_logits_module_perf.parquet
+        (NVIDIA H100), vllm.utils.deep_gemm.fp8_fp4_paged_mqa_logits, 3504 prefill-shaped points (a proxy
+        for fp8_fp4_mqa_logits)
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 model_executor/layers/sparse_attn_indexer.py prefill chunk loop, fp8_fp4_mqa_logits
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_prefill_floor_block_index_scores
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_prefill_floor_block_index_scores.
+- attention_prefill_per_token_block_index_scores:
+    value: 0.00441
+    units: us_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_paged_mqa_logits_module_perf.parquet
+        (NVIDIA H100), vllm.utils.deep_gemm.fp8_fp4_paged_mqa_logits, 3504 prefill-shaped points (a proxy
+        for fp8_fp4_mqa_logits)
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 model_executor/layers/sparse_attn_indexer.py prefill chunk loop, fp8_fp4_mqa_logits
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_prefill_per_token_block_index_scores
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_prefill_per_token_block_index_scores.
+- attention_prefill_rate_block_index_scores:
+    value: 7364876.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_paged_mqa_logits_module_perf.parquet
+        (NVIDIA H100), vllm.utils.deep_gemm.fp8_fp4_paged_mqa_logits, 3504 prefill-shaped points (a proxy
+        for fp8_fp4_mqa_logits)
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 model_executor/layers/sparse_attn_indexer.py prefill chunk loop, fp8_fp4_mqa_logits
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_prefill_rate_block_index_scores
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_prefill_rate_block_index_scores.
+- attention_decode_launch_floor_sparse_mla:
+    value: 10.3
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8 (64 query heads, the h64
+        kernel), 200 decode points at <= 10 blocks
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_decode
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_launch_floor_sparse_mla
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_launch_floor_sparse_mla.
+- attention_decode_split_floor_sparse_mla:
+    value: 3.6
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8 (64 query heads, the h64
+        kernel), 200 decode points at <= 10 blocks
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_decode
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_split_floor_sparse_mla
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_split_floor_sparse_mla.
+- attention_decode_serial_rate_sparse_mla:
+    value: 145351.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8 (64 query heads, the h64
+        kernel), 200 decode points at <= 10 blocks
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_decode
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_serial_rate_sparse_mla
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_serial_rate_sparse_mla.
+- attention_decode_per_token_sparse_mla:
+    value: 0.06567
+    units: us_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8 (64 query heads, the h64
+        kernel), 200 decode points at <= 10 blocks
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_decode
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_per_token_sparse_mla
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_per_token_sparse_mla.
+- attention_decode_throughput_rate_sparse_mla:
+    value: 1273642.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate @2f0f4cd8 systems/data/h100_sxm/sparse_attention/vllm/0.25.0/dsv4_hca_attn_module_perf.parquet
+        (NVIDIA H100), FLASHMLA_SPARSE_DSV4, sgl-project/DeepSeek-V4-Flash-FP8 (64 query heads, the h64
+        kernel), 200 decode points at <= 10 blocks
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/nvidia/flashmla.py DeepseekV4FlashMLAAttention._forward_decode
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry attention_decode_throughput_rate_sparse_mla
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 attention_decode_throughput_rate_sparse_mla.

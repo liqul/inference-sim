@@ -1,0 +1,756 @@
+kind: CoefficientSet
+name: cost-model-primitives
+coefficients:
+- gemm_eps_max_bf16:
+    value: 1.0
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/gemm/vllm/0.31.0/gemm_perf.parquet (NVIDIA H100 80GB
+        HBM3), 36,630 bfloat16 rows over 74 token counts, kernel torch.nn.functional.linear
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_bf16 (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_bf16.
+- gemm_m_half_bf16:
+    value: 173
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/gemm/vllm/0.31.0/gemm_perf.parquet (NVIDIA H100 80GB
+        HBM3), 36,630 bfloat16 rows over 74 token counts, kernel torch.nn.functional.linear
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_bf16 (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_bf16.
+- gemm_eps_max_fp8:
+    value: 0.648
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/gemm/vllm/0.31.0/gemm_perf.parquet (NVIDIA H100 80GB
+        HBM3), 36,629 fp8 rows over 74 token counts, kernel CutlassFP8ScaledMMLinearKernel
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_fp8 (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_fp8.
+- gemm_m_half_fp8:
+    value: 130
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/gemm/vllm/0.31.0/gemm_perf.parquet (NVIDIA H100 80GB
+        HBM3), 36,629 fp8 rows over 74 token counts, kernel CutlassFP8ScaledMMLinearKernel
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_fp8 (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_fp8.
+- gemm_eps_max_fp8_block:
+    value: 0.763
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/gemm/vllm/0.31.0/gemm_perf.parquet (NVIDIA H100 80GB
+        HBM3), 36,460 fp8_block rows over 74 token counts, kernel FlashInfer (M<32) / DeepGEMM (M>=32)
+        block-scaled dispatch
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_fp8_block (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_fp8_block.
+- gemm_m_half_fp8_block:
+    value: 175
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/gemm/vllm/0.31.0/gemm_perf.parquet (NVIDIA H100 80GB
+        HBM3), 36,460 fp8_block rows over 74 token counts, kernel FlashInfer (M<32) / DeepGEMM (M>=32)
+        block-scaled dispatch
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_fp8_block (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_fp8_block.
+- gemm_eps_max_w4a16_mxfp4_grouped:
+    value: 0.282
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.25.0/moe_perf.parquet, vllm_compressedtensorsw4a4mxfp4moe_marlin_marlinexperts_situ_as_silu,
+        moe_dtype w4a16_mxfp4, balanced, moe_tp 1 / moe_ep 1, 27 token counts (hidden 3584, inter 3072,
+        top-16 of 896)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_w4a16_mxfp4_grouped (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_w4a16_mxfp4_grouped.
+- gemm_m_half_w4a16_mxfp4_grouped:
+    value: 15
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.25.0/moe_perf.parquet, vllm_compressedtensorsw4a4mxfp4moe_marlin_marlinexperts_situ_as_silu,
+        moe_dtype w4a16_mxfp4, balanced, moe_tp 1 / moe_ep 1, 27 token counts (hidden 3584, inter 3072,
+        top-16 of 896)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_w4a16_mxfp4_grouped (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_w4a16_mxfp4_grouped.
+- gemm_eps_max_w8a16_mxfp8:
+    value: 1.0
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/gemm/vllm/0.25.0/gemm_perf.parquet via gemm_eps_max_bf16
+        (cuBLAS BF16 envelope)
+      role: upper_bound
+    - kind: model
+      cite: vLLM v0.31.0 model_executor/kernels/linear/mxfp8/marlin.py MarlinMxfp8LinearKernel
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_w8a16_mxfp8 (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_w8a16_mxfp8.
+- gemm_m_half_w8a16_mxfp8:
+    value: 173
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/gemm/vllm/0.25.0/gemm_perf.parquet via gemm_m_half_bf16
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_w8a16_mxfp8 (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_w8a16_mxfp8.
+- gemm_eps_max_w4a16_nvfp4_grouped:
+    value: 0.237
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: InferenceX OperatorX https://inferencex.semianalysis.com/api/v1/operatorx/compare?op=moe&workload=moe:MiniMax-M3
+        (rows sha256 82c64246b4135bbf66348411c6732e46d5e12be02979ec6b580100a375450eaf), run 36292796863,
+        MarlinExperts NVFP4 (e2m1, e4m3 scale per 16), tp 1, MiniMax-M3 block hidden 6144 inter 3072 top-4
+        of 128 with one MXFP8 shared expert, 32 token counts
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_w4a16_nvfp4_grouped (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_w4a16_nvfp4_grouped.
+- gemm_m_half_w4a16_nvfp4_grouped:
+    value: 24
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: InferenceX OperatorX https://inferencex.semianalysis.com/api/v1/operatorx/compare?op=moe&workload=moe:MiniMax-M3
+        (rows sha256 82c64246b4135bbf66348411c6732e46d5e12be02979ec6b580100a375450eaf), run 36292796863,
+        MarlinExperts NVFP4 (e2m1, e4m3 scale per 16), tp 1, MiniMax-M3 block hidden 6144 inter 3072 top-4
+        of 128 with one MXFP8 shared expert, 32 token counts
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_w4a16_nvfp4_grouped (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_w4a16_nvfp4_grouped.
+- gemm_eps_max_fp8_grouped_triton:
+    value: 0.33
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: 017848ff74e19726827750a0da4c155925b699fdda56ac79066383f1ad9d2945
+    measured_on:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: 017848ff74e19726827750a0da4c155925b699fdda56ac79066383f1ad9d2945
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_triton_tritonexperts,
+        moe_dtype fp8_block, balanced, moe_tp 1-8 at moe_ep 1, 2106 rows over 20 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the fused_moe_kernel
+        builds ced6857afa0e and 4ba787ec9959 under fp8 moe backend TRITON, and the run record that names
+        the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_fp8_grouped_triton (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_fp8_grouped_triton.
+- gemm_m_half_fp8_grouped_triton:
+    value: 1
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: 017848ff74e19726827750a0da4c155925b699fdda56ac79066383f1ad9d2945
+    measured_on:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: 017848ff74e19726827750a0da4c155925b699fdda56ac79066383f1ad9d2945
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_triton_tritonexperts,
+        moe_dtype fp8_block, balanced, moe_tp 1-8 at moe_ep 1, 2106 rows over 20 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the fused_moe_kernel
+        builds ced6857afa0e and 4ba787ec9959 under fp8 moe backend TRITON, and the run record that names
+        the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_fp8_grouped_triton (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_fp8_grouped_triton.
+- gemm_floor_fp8_grouped_triton:
+    value: 29
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: 017848ff74e19726827750a0da4c155925b699fdda56ac79066383f1ad9d2945
+    measured_on:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: 017848ff74e19726827750a0da4c155925b699fdda56ac79066383f1ad9d2945
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_triton_tritonexperts,
+        moe_dtype fp8_block, balanced, moe_tp 1-8 at moe_ep 1, 2106 rows over 20 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the fused_moe_kernel
+        builds ced6857afa0e and 4ba787ec9959 under fp8 moe backend TRITON, and the run record that names
+        the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_floor_fp8_grouped_triton (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_floor_fp8_grouped_triton.
+- gemm_eps_max_fp8_grouped_flashinfer_cutlass:
+    value: 0.36
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 965c1e944c21379c7b3658edd50415ea2cef5bbf20984f234667b73f4ed7bdaa
+    measured_on:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 965c1e944c21379c7b3658edd50415ea2cef5bbf20984f234667b73f4ed7bdaa
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_flashinfer_cutlass_flashinferexperts,
+        moe_dtype fp8_block, balanced, moe_ep 2-16 at moe_tp 1, 1998 rows over 19 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the cutlass_fused_moe
+        builds 0.6.18.post1 and 0.7.2.post1 under fp8 moe backend FLASHINFER_CUTLASS, and the run record
+        that names the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_fp8_grouped_flashinfer_cutlass
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_fp8_grouped_flashinfer_cutlass.
+- gemm_m_half_fp8_grouped_flashinfer_cutlass:
+    value: 1
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 965c1e944c21379c7b3658edd50415ea2cef5bbf20984f234667b73f4ed7bdaa
+    measured_on:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 965c1e944c21379c7b3658edd50415ea2cef5bbf20984f234667b73f4ed7bdaa
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_flashinfer_cutlass_flashinferexperts,
+        moe_dtype fp8_block, balanced, moe_ep 2-16 at moe_tp 1, 1998 rows over 19 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the cutlass_fused_moe
+        builds 0.6.18.post1 and 0.7.2.post1 under fp8 moe backend FLASHINFER_CUTLASS, and the run record
+        that names the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_fp8_grouped_flashinfer_cutlass
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_fp8_grouped_flashinfer_cutlass.
+- gemm_floor_fp8_grouped_flashinfer_cutlass:
+    value: 33
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 965c1e944c21379c7b3658edd50415ea2cef5bbf20984f234667b73f4ed7bdaa
+    measured_on:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 965c1e944c21379c7b3658edd50415ea2cef5bbf20984f234667b73f4ed7bdaa
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_flashinfer_cutlass_flashinferexperts,
+        moe_dtype fp8_block, balanced, moe_ep 2-16 at moe_tp 1, 1998 rows over 19 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the cutlass_fused_moe
+        builds 0.6.18.post1 and 0.7.2.post1 under fp8 moe backend FLASHINFER_CUTLASS, and the run record
+        that names the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_floor_fp8_grouped_flashinfer_cutlass
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_floor_fp8_grouped_flashinfer_cutlass.
+- gemm_eps_max_fp8_grouped_triton:
+    value: 0.33
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: c2b40c697c5e7ac386dab1c076891fef2ce0052f76040ef36fcd4c7b30a1c7dc
+    measured_on:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: 017848ff74e19726827750a0da4c155925b699fdda56ac79066383f1ad9d2945
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_triton_tritonexperts,
+        moe_dtype fp8_block, balanced, moe_tp 1-8 at moe_ep 1, 2106 rows over 20 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the fused_moe_kernel
+        builds ced6857afa0e and 4ba787ec9959 under fp8 moe backend TRITON, and the run record that names
+        the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_fp8_grouped_triton (method=transferred)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_fp8_grouped_triton.
+- gemm_m_half_fp8_grouped_triton:
+    value: 1
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: c2b40c697c5e7ac386dab1c076891fef2ce0052f76040ef36fcd4c7b30a1c7dc
+    measured_on:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: 017848ff74e19726827750a0da4c155925b699fdda56ac79066383f1ad9d2945
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_triton_tritonexperts,
+        moe_dtype fp8_block, balanced, moe_tp 1-8 at moe_ep 1, 2106 rows over 20 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the fused_moe_kernel
+        builds ced6857afa0e and 4ba787ec9959 under fp8 moe backend TRITON, and the run record that names
+        the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_fp8_grouped_triton (method=transferred)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_fp8_grouped_triton.
+- gemm_floor_fp8_grouped_triton:
+    value: 29
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: c2b40c697c5e7ac386dab1c076891fef2ce0052f76040ef36fcd4c7b30a1c7dc
+    measured_on:
+    - library: vllm-csrc
+      variant: fused_moe_kernel
+      code_hash: 017848ff74e19726827750a0da4c155925b699fdda56ac79066383f1ad9d2945
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_triton_tritonexperts,
+        moe_dtype fp8_block, balanced, moe_tp 1-8 at moe_ep 1, 2106 rows over 20 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the fused_moe_kernel
+        builds ced6857afa0e and 4ba787ec9959 under fp8 moe backend TRITON, and the run record that names
+        the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_floor_fp8_grouped_triton (method=transferred)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_floor_fp8_grouped_triton.
+- gemm_eps_max_fp8_grouped_flashinfer_cutlass:
+    value: 0.36
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 2eb9160a5521722bd004b85476914a24145c338a4f57f40588b854da3178f8ff
+    measured_on:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 965c1e944c21379c7b3658edd50415ea2cef5bbf20984f234667b73f4ed7bdaa
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_flashinfer_cutlass_flashinferexperts,
+        moe_dtype fp8_block, balanced, moe_ep 2-16 at moe_tp 1, 1998 rows over 19 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the cutlass_fused_moe
+        builds 0.6.18.post1 and 0.7.2.post1 under fp8 moe backend FLASHINFER_CUTLASS, and the run record
+        that names the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_eps_max_fp8_grouped_flashinfer_cutlass
+      (method=transferred)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_eps_max_fp8_grouped_flashinfer_cutlass.
+- gemm_m_half_fp8_grouped_flashinfer_cutlass:
+    value: 1
+    units: tokens
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 2eb9160a5521722bd004b85476914a24145c338a4f57f40588b854da3178f8ff
+    measured_on:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 965c1e944c21379c7b3658edd50415ea2cef5bbf20984f234667b73f4ed7bdaa
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_flashinfer_cutlass_flashinferexperts,
+        moe_dtype fp8_block, balanced, moe_ep 2-16 at moe_tp 1, 1998 rows over 19 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the cutlass_fused_moe
+        builds 0.6.18.post1 and 0.7.2.post1 under fp8 moe backend FLASHINFER_CUTLASS, and the run record
+        that names the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_m_half_fp8_grouped_flashinfer_cutlass
+      (method=transferred)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_m_half_fp8_grouped_flashinfer_cutlass.
+- gemm_floor_fp8_grouped_flashinfer_cutlass:
+    value: 33
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    kernel_impls:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 2eb9160a5521722bd004b85476914a24145c338a4f57f40588b854da3178f8ff
+    measured_on:
+    - library: flashinfer
+      variant: cutlass_fused_moe
+      code_hash: 965c1e944c21379c7b3658edd50415ea2cef5bbf20984f234667b73f4ed7bdaa
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.30.0/moe_perf.parquet, vllm_fp8moe_flashinfer_cutlass_flashinferexperts,
+        moe_dtype fp8_block, balanced, moe_ep 2-16 at moe_tp 1, 1998 rows over 19 expert geometries
+      role: primary
+    - kind: model
+      cite: 'inference-sim/blis-vllm kernel_impls.json for vLLM 0.33.0 (4ba787ec9959): the cutlass_fused_moe
+        builds 0.6.18.post1 and 0.7.2.post1 under fp8 moe backend FLASHINFER_CUTLASS, and the run record
+        that names the image'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry gemm_floor_fp8_grouped_flashinfer_cutlass
+      (method=transferred)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 gemm_floor_fp8_grouped_flashinfer_cutlass.
+- moe_routing_imbalance_median:
+    value: 0.97
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/moe/vllm/0.31.0/moe_perf.parquet, power_law_1.01 against
+        balanced at identical shape and kernel_source, 297 paired shapes
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry moe_routing_imbalance_median (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 moe_routing_imbalance_median.
+- hbm_derate:
+    value: 0.8
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/h100_sxm.yaml
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry hbm_derate (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 hbm_derate.
+- host_link_bandwidth:
+    value: 46089.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: InferenceX CollectiveX swap_blocks (api/v1/collectivex/runs, contract v1; bodies sha256 26cad6ccbdaa),
+        sku h100-dgxc, pinned host memory, contiguous, payload >= 64 MiB, all block sizes
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_link_bandwidth (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_link_bandwidth.
+- host_gather_rate_uva:
+    value: 57764.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/h100_sxm.yaml pcie_bw (the nominal link rate, not host_link_bandwidth)
+      role: primary
+    - kind: model
+      cite: vLLM v0.31.0 models/deepseek_v41/common/engram.py _engram_lookup_kernel, ParallelEngramEmbedding
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry host_gather_rate_uva (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 host_gather_rate_uva.
+- nccl_communicator_bytes_2rank:
+    value: 358612992
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/h100_sxm.yaml
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry nccl_communicator_bytes_2rank (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 nccl_communicator_bytes_2rank.
+- nccl_communicator_bytes_4rank:
+    value: 411041792
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/h100_sxm.yaml
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry nccl_communicator_bytes_4rank (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 nccl_communicator_bytes_4rank.
+- nccl_communicator_bytes_8rank:
+    value: 411041792
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/h100_sxm.yaml
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry nccl_communicator_bytes_8rank (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 nccl_communicator_bytes_8rank.
+- engine_workspace_bytes:
+    value: 3758096384
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/h100_sxm.yaml
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry engine_workspace_bytes (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 engine_workspace_bytes.
+- mhc_floor_pre:
+    value: 9.3
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/mhc/vllm/0.25.0/mhc_module_perf.parquet (NVIDIA H100),
+        70 pre rows
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry mhc_floor_pre (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 mhc_floor_pre.
+- mhc_rate_pre:
+    value: 1325488.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/mhc/vllm/0.25.0/mhc_module_perf.parquet (NVIDIA H100),
+        70 pre rows
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry mhc_rate_pre (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 mhc_rate_pre.
+- mhc_floor_post:
+    value: 3.1
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/mhc/vllm/0.25.0/mhc_module_perf.parquet (NVIDIA H100),
+        69 post rows
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry mhc_floor_post (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 mhc_floor_post.
+- mhc_rate_post:
+    value: 1306352.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/mhc/vllm/0.25.0/mhc_module_perf.parquet (NVIDIA H100),
+        69 post rows
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry mhc_rate_post (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 mhc_rate_post.

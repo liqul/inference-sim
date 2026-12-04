@@ -1,0 +1,427 @@
+kind: CoefficientSet
+name: cost-model-memory
+coefficients:
+- activation_buffer_count_dense_1rank:
+    value: 11
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate aisimulate_core/sdk/backends/trtllm_backend.py TRTLLMBackend.ACTIVATION_COEFFICIENTS,
+        reused by vllm_backend.py VLLMBackend
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_buffer_count_dense_1rank
+      (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_buffer_count_dense_1rank.
+- activation_buffer_count_dense_2rank:
+    value: 6.5
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate aisimulate_core/sdk/backends/trtllm_backend.py TRTLLMBackend.ACTIVATION_COEFFICIENTS,
+        reused by vllm_backend.py VLLMBackend
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_buffer_count_dense_2rank
+      (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_buffer_count_dense_2rank.
+- activation_buffer_count_dense_4rank:
+    value: 5
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate aisimulate_core/sdk/backends/trtllm_backend.py TRTLLMBackend.ACTIVATION_COEFFICIENTS,
+        reused by vllm_backend.py VLLMBackend
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_buffer_count_dense_4rank
+      (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_buffer_count_dense_4rank.
+- activation_buffer_count_dense_8rank:
+    value: 5
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate aisimulate_core/sdk/backends/trtllm_backend.py TRTLLMBackend.ACTIVATION_COEFFICIENTS,
+        reused by vllm_backend.py VLLMBackend
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_buffer_count_dense_8rank
+      (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_buffer_count_dense_8rank.
+- activation_buffer_count_moe_1rank:
+    value: 22
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate aisimulate_core/sdk/backends/trtllm_backend.py TRTLLMBackend.ACTIVATION_COEFFICIENTS,
+        reused by vllm_backend.py VLLMBackend
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_buffer_count_moe_1rank (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_buffer_count_moe_1rank.
+- activation_buffer_count_moe_2rank:
+    value: 13
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate aisimulate_core/sdk/backends/trtllm_backend.py TRTLLMBackend.ACTIVATION_COEFFICIENTS,
+        reused by vllm_backend.py VLLMBackend
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_buffer_count_moe_2rank (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_buffer_count_moe_2rank.
+- activation_buffer_count_moe_4rank:
+    value: 10
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate aisimulate_core/sdk/backends/trtllm_backend.py TRTLLMBackend.ACTIVATION_COEFFICIENTS,
+        reused by vllm_backend.py VLLMBackend
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_buffer_count_moe_4rank (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_buffer_count_moe_4rank.
+- activation_buffer_count_moe_8rank:
+    value: 10
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate aisimulate_core/sdk/backends/trtllm_backend.py TRTLLMBackend.ACTIVATION_COEFFICIENTS,
+        reused by vllm_backend.py VLLMBackend
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_buffer_count_moe_8rank (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_buffer_count_moe_8rank.
+- activation_scratch_floor_bytes:
+    value: 73400320
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate aisimulate_core/sdk/backends/base_backend.py BaseBackend.MIN_ACTIVATION_BYTES,
+        not overridden by VLLMBackend
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_scratch_floor_bytes (method=vendor_spec)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_scratch_floor_bytes.
+- cudagraph_capture_bytes_piecewise:
+    value: 858783744
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: discussion
+      cite: vLLM start-up logs in vllm-project/vllm issues, collected by scripts/mine_vllm_cudagraph_memory.py
+        into docs/vllm-cudagraph-capture-samples.csv
+      role: supporting
+    - kind: discussion
+      cite: vllm/v1/worker/gpu_model_runner.py profile_cudagraph_memory and vllm/v1/worker/gpu_worker.py,
+        the accounting the dimension is taken from
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry cudagraph_capture_bytes_piecewise (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 cudagraph_capture_bytes_piecewise.
+- cudagraph_capture_bytes_full_and_piecewise:
+    value: 1159725056
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: discussion
+      cite: vLLM start-up logs in vllm-project/vllm issues, collected by scripts/mine_vllm_cudagraph_memory.py
+        into docs/vllm-cudagraph-capture-samples.csv
+      role: supporting
+    - kind: discussion
+      cite: vllm/v1/worker/gpu_model_runner.py profile_cudagraph_memory and vllm/v1/worker/gpu_worker.py,
+        the accounting the dimension is taken from
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry cudagraph_capture_bytes_full_and_piecewise
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 cudagraph_capture_bytes_full_and_piecewise.
+- cudagraph_capture_floor_bytes_full_and_piecewise:
+    value: 849150826
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: discussion
+      cite: https://github.com/SemiAnalysisAI/InferenceX/actions/runs/35494445931 (head bc2b235fc26a),
+        server.log of each tp8 artifact; derived figures vendored in validator/testdata/anchors/v41_h200_tp8_capture_startups.json
+      role: primary
+    - kind: discussion
+      cite: vLLM v0.31.0 vllm/v1/worker/gpu/cudagraph_utils.py:854-967 (profile_cudagraph_memory) and
+        vllm/v1/worker/gpu_worker.py:628-676, the estimate and its subtraction
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry cudagraph_capture_floor_bytes_full_and_piecewise
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 cudagraph_capture_floor_bytes_full_and_piecewise.
+- cudagraph_capture_bytes_per_mixed_token_full_and_piecewise:
+    value: 9972071
+    units: bytes_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: discussion
+      cite: https://github.com/SemiAnalysisAI/InferenceX/actions/runs/35494445931 (head bc2b235fc26a),
+        server.log of each tp8 artifact; derived figures vendored in validator/testdata/anchors/v41_h200_tp8_capture_startups.json
+      role: primary
+    - kind: discussion
+      cite: vLLM v0.31.0 vllm/v1/worker/gpu/cudagraph_utils.py:854-967 (profile_cudagraph_memory) and
+        vllm/v1/worker/gpu_worker.py:628-676, the estimate and its subtraction
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry cudagraph_capture_bytes_per_mixed_token_full_and_piecewise
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 cudagraph_capture_bytes_per_mixed_token_full_and_piecewise.
+- cudagraph_capture_bytes_per_decode_token_full_and_piecewise:
+    value: 6772854
+    units: bytes_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - deepseek-v4.1-flash
+    sources:
+    - kind: discussion
+      cite: https://github.com/SemiAnalysisAI/InferenceX/actions/runs/35494445931 (head bc2b235fc26a),
+        server.log of each tp8 artifact; derived figures vendored in validator/testdata/anchors/v41_h200_tp8_capture_startups.json
+      role: primary
+    - kind: discussion
+      cite: vLLM v0.31.0 vllm/v1/worker/gpu/cudagraph_utils.py:854-967 (profile_cudagraph_memory) and
+        vllm/v1/worker/gpu_worker.py:628-676, the estimate and its subtraction
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry cudagraph_capture_bytes_per_decode_token_full_and_piecewise
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 cudagraph_capture_bytes_per_decode_token_full_and_piecewise.
+- cudagraph_capture_bytes_full:
+    value: 1159725056
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: discussion
+      cite: vLLM start-up logs in vllm-project/vllm issues, collected by scripts/mine_vllm_cudagraph_memory.py
+        into docs/vllm-cudagraph-capture-samples.csv
+      role: supporting
+    - kind: discussion
+      cite: vllm/v1/worker/gpu_model_runner.py profile_cudagraph_memory and vllm/v1/worker/gpu_worker.py,
+        the accounting the dimension is taken from
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry cudagraph_capture_bytes_full (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 cudagraph_capture_bytes_full.
+- cudagraph_capture_bytes_full_decode_only:
+    value: 1159725056
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: discussion
+      cite: vLLM start-up logs in vllm-project/vllm issues, collected by scripts/mine_vllm_cudagraph_memory.py
+        into docs/vllm-cudagraph-capture-samples.csv
+      role: supporting
+    - kind: discussion
+      cite: vllm/v1/worker/gpu_model_runner.py profile_cudagraph_memory and vllm/v1/worker/gpu_worker.py,
+        the accounting the dimension is taken from
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry cudagraph_capture_bytes_full_decode_only
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 cudagraph_capture_bytes_full_decode_only.
+- cudagraph_capture_bytes_none:
+    value: 0
+    units: bytes_per_rank
+    method: not_charged
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: discussion
+      cite: vllm/v1/worker/gpu_model_runner.py profile_cudagraph_memory and vllm/v1/worker/gpu_worker.py,
+        the accounting the dimension is taken from
+      role: supporting
+    rationale: Carried as not_charged from stock H100 SXM5 cudagraph_capture_bytes_none.
+- cudagraph_capture_floor_bytes_full_and_piecewise:
+    value: 250347036
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - minimax-m3-mxfp8
+      tp:
+      - 8
+    sources:
+    - kind: discussion
+      cite: InferenceX server logs of fit-role units, derived figures vendored in validator/testdata/anchors/memory_startup_fit_units.json
+      role: primary
+    - kind: discussion
+      cite: 'vLLM v0.33.0 vllm/v1/worker/gpu_worker.py:720-756 (determine_available_memory: the budget,
+        and peak activation holding the CUDA-graph estimate)'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry cudagraph_capture_floor_bytes_full_and_piecewise
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 cudagraph_capture_floor_bytes_full_and_piecewise.
+- cudagraph_capture_bytes_per_mixed_token_full_and_piecewise:
+    value: 7733006
+    units: bytes_per_token
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - minimax-m3-mxfp8
+      tp:
+      - 8
+    sources:
+    - kind: discussion
+      cite: InferenceX server logs of fit-role units, derived figures vendored in validator/testdata/anchors/memory_startup_fit_units.json
+      role: primary
+    - kind: discussion
+      cite: 'vLLM v0.33.0 vllm/v1/worker/gpu_worker.py:720-756 (determine_available_memory: the budget,
+        and peak activation holding the CUDA-graph estimate)'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry cudagraph_capture_bytes_per_mixed_token_full_and_piecewise
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 cudagraph_capture_bytes_per_mixed_token_full_and_piecewise.
+- cudagraph_capture_bytes_per_decode_token_full_and_piecewise:
+    value: 0
+    units: bytes_per_token
+    method: not_charged
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - minimax-m3-mxfp8
+      tp:
+      - 8
+    sources:
+    - kind: discussion
+      cite: InferenceX server logs of fit-role units, derived figures vendored in validator/testdata/anchors/memory_startup_fit_units.json
+      role: primary
+    rationale: Carried as not_charged from stock H100 SXM5 cudagraph_capture_bytes_per_decode_token_full_and_piecewise.
+- activation_buffer_count_moe_8rank:
+    value: 9.76
+    units: dimensionless
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - minimax-m3-mxfp8
+      tp:
+      - 8
+    sources:
+    - kind: discussion
+      cite: InferenceX server logs of fit-role units, derived figures vendored in validator/testdata/anchors/memory_startup_fit_units.json
+      role: primary
+    - kind: discussion
+      cite: 'vLLM v0.33.0 vllm/v1/worker/gpu_worker.py:720-756 (determine_available_memory: the budget,
+        and peak activation holding the CUDA-graph estimate)'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry activation_buffer_count_moe_8rank (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 activation_buffer_count_moe_8rank.
+- nontorch_in_budget_bytes_8rank:
+    value: 1760936591
+    units: bytes_per_rank
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+      model:
+      - minimax-m3-mxfp8
+      tp:
+      - 8
+    sources:
+    - kind: discussion
+      cite: InferenceX server logs of fit-role units, derived figures vendored in validator/testdata/anchors/memory_startup_fit_units.json
+      role: primary
+    - kind: discussion
+      cite: 'vLLM v0.33.0 vllm/v1/worker/gpu_worker.py:720-756 (determine_available_memory: the budget,
+        and peak activation holding the CUDA-graph estimate)'
+      role: supporting
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry nontorch_in_budget_bytes_8rank (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 nontorch_in_budget_bytes_8rank.

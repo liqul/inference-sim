@@ -1,0 +1,14 @@
+Provenance: vendor_spec
+FieldProvenance:
+  MemoryGiB: "measured:H100 NVL 94GB HBM3 CUDA total_memory"
+TFlopsPeak: 835.5
+TFlopsFP8: 1670.5
+BwPeakTBs: 3.9
+MemoryGiB: 93.0777587890625
+TDPWatts: 400
+IntraNodeBwGBps: 300
+SMCount: 132
+ComputeCapability: "9.0"
+HostCPU: x86
+_comment_identity: "NVIDIA H100 NVL 94GB PCIe, 400W, NV12 bridge (600 GB/s bidirectional = 300 GB/s unidirectional per GPU). Distinct from H100 SXM5 80GB."
+_comment_vendor: "https://www.nvidia.com/en-us/data-center/h100/ — dense BF16 835.5 TFLOPS (1671 sparse/2), dense FP8 1670.5 TFLOPS (3341 sparse/2), HBM3 3.9 TB/s, NVLink 600 GB/s bidirectional (300 GB/s unidirectional), 132 SMs, CC 9.0."

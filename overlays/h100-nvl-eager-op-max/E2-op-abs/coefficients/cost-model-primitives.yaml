@@ -1,0 +1,63 @@
+kind: CoefficientSet
+name: cost-model-primitives
+coefficients:
+- gemm_eps_max_decoder_bf16:
+    value: 1.0
+    units: dimensionless
+    method: assumed
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: discussion
+      role: primary
+      cite: Opt-in E2-op-abs shape-aware BF16 decoder GEMM ramp (eps_max=1.0, m_half=60, n_half=1024,
+        k_half=512) for H100 NVL.
+    rationale: Decoder-only shape-aware BF16 GEMM override for E2-op-abs on H100 NVL; leaves the vocabulary
+      head fit unchanged.
+- gemm_m_half_decoder_bf16:
+    value: 60
+    units: tokens
+    method: assumed
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: discussion
+      role: primary
+      cite: Opt-in E2-op-abs shape-aware BF16 decoder GEMM ramp (eps_max=1.0, m_half=60, n_half=1024,
+        k_half=512) for H100 NVL.
+    rationale: Decoder-only shape-aware BF16 GEMM override for E2-op-abs on H100 NVL; leaves the vocabulary
+      head fit unchanged.
+- gemm_n_half_decoder_bf16:
+    value: 1024
+    units: tokens
+    method: assumed
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: discussion
+      role: primary
+      cite: Opt-in E2-op-abs shape-aware BF16 decoder GEMM ramp (eps_max=1.0, m_half=60, n_half=1024,
+        k_half=512) for H100 NVL.
+    rationale: Decoder-only shape-aware BF16 GEMM override for E2-op-abs on H100 NVL; leaves the vocabulary
+      head fit unchanged.
+- gemm_k_half_decoder_bf16:
+    value: 512
+    units: tokens
+    method: assumed
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: discussion
+      role: primary
+      cite: Opt-in E2-op-abs shape-aware BF16 decoder GEMM ramp (eps_max=1.0, m_half=60, n_half=1024,
+        k_half=512) for H100 NVL.
+    rationale: Decoder-only shape-aware BF16 GEMM override for E2-op-abs on H100 NVL; leaves the vocabulary
+      head fit unchanged.

@@ -1,0 +1,1933 @@
+kind: CoefficientSet
+name: cost-model-collectives
+coefficients:
+- collective_floor_all_gather_fp16_2rank_h100_nvl:
+    value: 5.14
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_gather_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_gather_fp16_2rank_h100.
+- collective_peak_rate_all_gather_fp16_2rank_h100_nvl:
+    value: 258468.9
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_gather_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_gather_fp16_2rank_h100.
+- collective_transition_rate_all_gather_fp16_2rank_h100_nvl:
+    value: 191250.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_gather_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_gather_fp16_2rank_h100.
+- collective_floor_all_gather_fp16_4rank_h100_nvl:
+    value: 7.07
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_gather_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_gather_fp16_4rank_h100.
+- collective_peak_rate_all_gather_fp16_4rank_h100_nvl:
+    value: 211790.1
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_gather_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_gather_fp16_4rank_h100.
+- collective_transition_rate_all_gather_fp16_4rank_h100_nvl:
+    value: 164000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_gather_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_gather_fp16_4rank_h100.
+- collective_floor_all_gather_fp16_8rank_h100_nvl:
+    value: 10.14
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_gather_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_gather_fp16_8rank_h100.
+- collective_peak_rate_all_gather_fp16_8rank_h100_nvl:
+    value: 191534.4
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_gather_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_gather_fp16_8rank_h100.
+- collective_transition_rate_all_gather_fp16_8rank_h100_nvl:
+    value: 145500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_gather_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_gather_fp16_8rank_h100.
+- collective_floor_all_gather_int8_2rank_h100_nvl:
+    value: 5.28
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_gather_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_gather_int8_2rank_h100.
+- collective_peak_rate_all_gather_int8_2rank_h100_nvl:
+    value: 515978.9
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_gather_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_gather_int8_2rank_h100.
+- collective_transition_rate_all_gather_int8_2rank_h100_nvl:
+    value: 384500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_gather_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_gather_int8_2rank_h100.
+- collective_floor_all_gather_int8_4rank_h100_nvl:
+    value: 7.05
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_gather_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_gather_int8_4rank_h100.
+- collective_peak_rate_all_gather_int8_4rank_h100_nvl:
+    value: 423586.8
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_gather_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_gather_int8_4rank_h100.
+- collective_transition_rate_all_gather_int8_4rank_h100_nvl:
+    value: 332000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_gather_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_gather_int8_4rank_h100.
+- collective_floor_all_gather_int8_8rank_h100_nvl:
+    value: 10.4
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_gather_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_gather_int8_8rank_h100.
+- collective_peak_rate_all_gather_int8_8rank_h100_nvl:
+    value: 383852.1
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_gather_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_gather_int8_8rank_h100.
+- collective_transition_rate_all_gather_int8_8rank_h100_nvl:
+    value: 293750.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_gather_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_gather_int8_8rank_h100.
+- collective_floor_all_reduce_fp16_2rank_h100_nvl:
+    value: 3.01
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.31.0/custom_allreduce_perf.parquet (aisimulate
+        6fdf6fb6, sha256 06b4dcadf86e; vLLM 0.31.0 custom all-reduce, CUDA-graph lane, NVIDIA H100 80GB
+        HBM3), 23 messages at 2 ranks
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_fp16_2rank_h100.
+- collective_peak_rate_all_reduce_fp16_2rank_h100_nvl:
+    value: 167099.4
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.31.0/custom_allreduce_perf.parquet (aisimulate
+        6fdf6fb6, sha256 06b4dcadf86e; vLLM 0.31.0 custom all-reduce, CUDA-graph lane, NVIDIA H100 80GB
+        HBM3), 23 messages at 2 ranks
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_fp16_2rank_h100.
+- collective_transition_rate_all_reduce_fp16_2rank_h100_nvl:
+    value: 122250.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.31.0/custom_allreduce_perf.parquet (aisimulate
+        6fdf6fb6, sha256 06b4dcadf86e; vLLM 0.31.0 custom all-reduce, CUDA-graph lane, NVIDIA H100 80GB
+        HBM3), 23 messages at 2 ranks
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_fp16_2rank_h100.
+- collective_floor_all_reduce_fp16_4rank_h100_nvl:
+    value: 3.06
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.31.0/custom_allreduce_perf.parquet (aisimulate
+        6fdf6fb6, sha256 06b4dcadf86e; vLLM 0.31.0 custom all-reduce, CUDA-graph lane, NVIDIA H100 80GB
+        HBM3), 23 messages at 4 ranks
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_fp16_4rank_h100.
+- collective_peak_rate_all_reduce_fp16_4rank_h100_nvl:
+    value: 106199.9
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.31.0/custom_allreduce_perf.parquet (aisimulate
+        6fdf6fb6, sha256 06b4dcadf86e; vLLM 0.31.0 custom all-reduce, CUDA-graph lane, NVIDIA H100 80GB
+        HBM3), 23 messages at 4 ranks
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_fp16_4rank_h100.
+- collective_transition_rate_all_reduce_fp16_4rank_h100_nvl:
+    value: 103250.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.31.0/custom_allreduce_perf.parquet (aisimulate
+        6fdf6fb6, sha256 06b4dcadf86e; vLLM 0.31.0 custom all-reduce, CUDA-graph lane, NVIDIA H100 80GB
+        HBM3), 23 messages at 4 ranks
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_fp16_4rank_h100.
+- collective_floor_all_reduce_fp16_8rank_h100_nvl:
+    value: 3.27
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.31.0/custom_allreduce_perf.parquet (aisimulate
+        6fdf6fb6, sha256 06b4dcadf86e; vLLM 0.31.0 custom all-reduce, CUDA-graph lane, NVIDIA H100 80GB
+        HBM3), 23 messages at 8 ranks
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_fp16_8rank_h100.
+- collective_peak_rate_all_reduce_fp16_8rank_h100_nvl:
+    value: 115057.5
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.31.0/custom_allreduce_perf.parquet (aisimulate
+        6fdf6fb6, sha256 06b4dcadf86e; vLLM 0.31.0 custom all-reduce, CUDA-graph lane, NVIDIA H100 80GB
+        HBM3), 23 messages at 8 ranks
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_fp16_8rank_h100.
+- collective_transition_rate_all_reduce_fp16_8rank_h100_nvl:
+    value: 108500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.31.0/custom_allreduce_perf.parquet (aisimulate
+        6fdf6fb6, sha256 06b4dcadf86e; vLLM 0.31.0 custom all-reduce, CUDA-graph lane, NVIDIA H100 80GB
+        HBM3), 23 messages at 8 ranks
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_fp16_8rank_h100.
+- collective_floor_all_reduce_int8_2rank_h100_nvl:
+    value: 6.38
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_int8_2rank_h100.
+- collective_peak_rate_all_reduce_int8_2rank_h100_nvl:
+    value: 309614.1
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_int8_2rank_h100.
+- collective_transition_rate_all_reduce_int8_2rank_h100_nvl:
+    value: 231000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_int8_2rank_h100.
+- collective_floor_all_reduce_int8_4rank_h100_nvl:
+    value: 9.44
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_int8_4rank_h100.
+- collective_peak_rate_all_reduce_int8_4rank_h100_nvl:
+    value: 230689.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_int8_4rank_h100.
+- collective_transition_rate_all_reduce_int8_4rank_h100_nvl:
+    value: 194250.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_int8_4rank_h100.
+- collective_floor_all_reduce_int8_8rank_h100_nvl:
+    value: 15.49
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_int8_8rank_h100.
+- collective_peak_rate_all_reduce_int8_8rank_h100_nvl:
+    value: 200514.3
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_int8_8rank_h100.
+- collective_transition_rate_all_reduce_int8_8rank_h100_nvl:
+    value: 171750.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_int8_8rank_h100.
+- collective_floor_alltoall_fp16_2rank_h100_nvl:
+    value: 6.47
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_alltoall_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_alltoall_fp16_2rank_h100.
+- collective_peak_rate_alltoall_fp16_2rank_h100_nvl:
+    value: 279949.8
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_alltoall_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_alltoall_fp16_2rank_h100.
+- collective_transition_rate_alltoall_fp16_2rank_h100_nvl:
+    value: 224500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_alltoall_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_alltoall_fp16_2rank_h100.
+- collective_floor_alltoall_fp16_4rank_h100_nvl:
+    value: 6.48
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_alltoall_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_alltoall_fp16_4rank_h100.
+- collective_peak_rate_alltoall_fp16_4rank_h100_nvl:
+    value: 192145.9
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_alltoall_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_alltoall_fp16_4rank_h100.
+- collective_transition_rate_alltoall_fp16_4rank_h100_nvl:
+    value: 160750.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_alltoall_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_alltoall_fp16_4rank_h100.
+- collective_floor_alltoall_fp16_8rank_h100_nvl:
+    value: 7.44
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_alltoall_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_alltoall_fp16_8rank_h100.
+- collective_peak_rate_alltoall_fp16_8rank_h100_nvl:
+    value: 180107.3
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_alltoall_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_alltoall_fp16_8rank_h100.
+- collective_transition_rate_alltoall_fp16_8rank_h100_nvl:
+    value: 143000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_alltoall_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_alltoall_fp16_8rank_h100.
+- moe_a2a_floor_deepep_high_throughput_8rank_h100_nvl:
+    value: 349.0
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.24.0/moe_a2a_perf.parquet (aisimulate
+        95b7f839, sha256 c077f3e4a57d), backend deepep_ht, EP8 one node, BF16
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry moe_a2a_floor_deepep_high_throughput_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 moe_a2a_floor_deepep_high_throughput_8rank_h100.
+- moe_a2a_rate_deepep_high_throughput_8rank_h100_nvl:
+    value: 154800.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.24.0/moe_a2a_perf.parquet (aisimulate
+        95b7f839, sha256 c077f3e4a57d), backend deepep_ht, EP8 one node, BF16
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry moe_a2a_rate_deepep_high_throughput_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 moe_a2a_rate_deepep_high_throughput_8rank_h100.
+- moe_a2a_floor_deepep_low_latency_8rank_h100_nvl:
+    value: 108.1
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.24.0/moe_a2a_perf.parquet (aisimulate
+        95b7f839, sha256 c077f3e4a57d), backend deepep_ll, EP8 one node, BF16
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry moe_a2a_floor_deepep_low_latency_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 moe_a2a_floor_deepep_low_latency_8rank_h100.
+- moe_a2a_rate_deepep_low_latency_8rank_h100_nvl:
+    value: 109200.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.24.0/moe_a2a_perf.parquet (aisimulate
+        95b7f839, sha256 c077f3e4a57d), backend deepep_ll, EP8 one node, BF16
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry moe_a2a_rate_deepep_low_latency_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 moe_a2a_rate_deepep_low_latency_8rank_h100.
+- moe_a2a_floor_deepep_v2_eager_8rank_h100_nvl:
+    value: 439.8
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.24.0/moe_a2a_perf.parquet (aisimulate
+        95b7f839, sha256 c077f3e4a57d), backend deepep_v2_context, EP8 one node, BF16
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry moe_a2a_floor_deepep_v2_eager_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 moe_a2a_floor_deepep_v2_eager_8rank_h100.
+- moe_a2a_rate_deepep_v2_eager_8rank_h100_nvl:
+    value: 124900.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.24.0/moe_a2a_perf.parquet (aisimulate
+        95b7f839, sha256 c077f3e4a57d), backend deepep_v2_context, EP8 one node, BF16
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry moe_a2a_rate_deepep_v2_eager_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 moe_a2a_rate_deepep_v2_eager_8rank_h100.
+- moe_a2a_floor_deepep_v2_graph_8rank_h100_nvl:
+    value: 333.5
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.24.0/moe_a2a_perf.parquet (aisimulate
+        95b7f839, sha256 c077f3e4a57d), backend deepep_v2_generation, EP8 one node, BF16
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry moe_a2a_floor_deepep_v2_graph_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 moe_a2a_floor_deepep_v2_graph_8rank_h100.
+- moe_a2a_rate_deepep_v2_graph_8rank_h100_nvl:
+    value: 75670.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/vllm/0.24.0/moe_a2a_perf.parquet (aisimulate
+        95b7f839, sha256 c077f3e4a57d), backend deepep_v2_generation, EP8 one node, BF16
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry moe_a2a_rate_deepep_v2_graph_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 moe_a2a_rate_deepep_v2_graph_8rank_h100.
+- collective_floor_alltoall_int8_2rank_h100_nvl:
+    value: 6.24
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_alltoall_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_alltoall_int8_2rank_h100.
+- collective_peak_rate_alltoall_int8_2rank_h100_nvl:
+    value: 559899.6
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_alltoall_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_alltoall_int8_2rank_h100.
+- collective_transition_rate_alltoall_int8_2rank_h100_nvl:
+    value: 448500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_alltoall_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_alltoall_int8_2rank_h100.
+- collective_floor_alltoall_int8_4rank_h100_nvl:
+    value: 6.69
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_alltoall_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_alltoall_int8_4rank_h100.
+- collective_peak_rate_alltoall_int8_4rank_h100_nvl:
+    value: 385243.1
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_alltoall_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_alltoall_int8_4rank_h100.
+- collective_transition_rate_alltoall_int8_4rank_h100_nvl:
+    value: 322250.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_alltoall_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_alltoall_int8_4rank_h100.
+- collective_floor_alltoall_int8_8rank_h100_nvl:
+    value: 7.14
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_alltoall_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_alltoall_int8_8rank_h100.
+- collective_peak_rate_alltoall_int8_8rank_h100_nvl:
+    value: 359866.8
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_alltoall_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_alltoall_int8_8rank_h100.
+- collective_transition_rate_alltoall_int8_8rank_h100_nvl:
+    value: 285000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_alltoall_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_alltoall_int8_8rank_h100.
+- collective_floor_reduce_scatter_fp16_2rank_h100_nvl:
+    value: 5.14
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_reduce_scatter_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_reduce_scatter_fp16_2rank_h100.
+- collective_peak_rate_reduce_scatter_fp16_2rank_h100_nvl:
+    value: 249035.6
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_reduce_scatter_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_reduce_scatter_fp16_2rank_h100.
+- collective_transition_rate_reduce_scatter_fp16_2rank_h100_nvl:
+    value: 185250.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_reduce_scatter_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_reduce_scatter_fp16_2rank_h100.
+- collective_floor_reduce_scatter_fp16_4rank_h100_nvl:
+    value: 6.99
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_reduce_scatter_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_reduce_scatter_fp16_4rank_h100.
+- collective_peak_rate_reduce_scatter_fp16_4rank_h100_nvl:
+    value: 206517.4
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_reduce_scatter_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_reduce_scatter_fp16_4rank_h100.
+- collective_transition_rate_reduce_scatter_fp16_4rank_h100_nvl:
+    value: 169000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_reduce_scatter_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_reduce_scatter_fp16_4rank_h100.
+- collective_floor_reduce_scatter_fp16_8rank_h100_nvl:
+    value: 10.24
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_reduce_scatter_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_reduce_scatter_fp16_8rank_h100.
+- collective_peak_rate_reduce_scatter_fp16_8rank_h100_nvl:
+    value: 191827.3
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_reduce_scatter_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_reduce_scatter_fp16_8rank_h100.
+- collective_transition_rate_reduce_scatter_fp16_8rank_h100_nvl:
+    value: 176000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_reduce_scatter_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_reduce_scatter_fp16_8rank_h100.
+- collective_floor_reduce_scatter_int8_2rank_h100_nvl:
+    value: 5.04
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_reduce_scatter_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_reduce_scatter_int8_2rank_h100.
+- collective_peak_rate_reduce_scatter_int8_2rank_h100_nvl:
+    value: 465746.7
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_reduce_scatter_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_reduce_scatter_int8_2rank_h100.
+- collective_transition_rate_reduce_scatter_int8_2rank_h100_nvl:
+    value: 348000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_reduce_scatter_int8_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_reduce_scatter_int8_2rank_h100.
+- collective_floor_reduce_scatter_int8_4rank_h100_nvl:
+    value: 7.14
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_reduce_scatter_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_reduce_scatter_int8_4rank_h100.
+- collective_peak_rate_reduce_scatter_int8_4rank_h100_nvl:
+    value: 399386.2
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_reduce_scatter_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_reduce_scatter_int8_4rank_h100.
+- collective_transition_rate_reduce_scatter_int8_4rank_h100_nvl:
+    value: 319500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_reduce_scatter_int8_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_reduce_scatter_int8_4rank_h100.
+- collective_floor_reduce_scatter_int8_8rank_h100_nvl:
+    value: 10.24
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_reduce_scatter_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_reduce_scatter_int8_8rank_h100.
+- collective_peak_rate_reduce_scatter_int8_8rank_h100_nvl:
+    value: 374954.4
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_reduce_scatter_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_reduce_scatter_int8_8rank_h100.
+- collective_transition_rate_reduce_scatter_int8_8rank_h100_nvl:
+    value: 297500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (NCCL 2.29.2, NVIDIA
+        H100 80GB HBM3)
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_reduce_scatter_int8_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_reduce_scatter_int8_8rank_h100.
+- collective_floor_all_reduce_int8_16rank_h100_nvl:
+    value: 27.64
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_reduce/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_int8_16rank_h100.
+- collective_peak_rate_all_reduce_int8_16rank_h100_nvl:
+    value: 200514.3
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_reduce/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_int8_16rank_h100.
+- collective_transition_rate_all_reduce_int8_16rank_h100_nvl:
+    value: 171750.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_reduce/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_int8_16rank_h100.
+- collective_floor_all_gather_fp16_16rank_h100_nvl:
+    value: 16.79
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_gather/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_gather_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_gather_fp16_16rank_h100.
+- collective_peak_rate_all_gather_fp16_16rank_h100_nvl:
+    value: 191534.4
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_gather/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_gather_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_gather_fp16_16rank_h100.
+- collective_transition_rate_all_gather_fp16_16rank_h100_nvl:
+    value: 145500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_gather/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_gather_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_gather_fp16_16rank_h100.
+- collective_floor_all_gather_int8_16rank_h100_nvl:
+    value: 17.22
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_gather/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_gather_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_gather_int8_16rank_h100.
+- collective_peak_rate_all_gather_int8_16rank_h100_nvl:
+    value: 383852.1
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_gather/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_gather_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_gather_int8_16rank_h100.
+- collective_transition_rate_all_gather_int8_16rank_h100_nvl:
+    value: 293750.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_gather/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_gather_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_gather_int8_16rank_h100.
+- collective_floor_reduce_scatter_fp16_16rank_h100_nvl:
+    value: 17.03
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for reduce_scatter/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_reduce_scatter_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_reduce_scatter_fp16_16rank_h100.
+- collective_peak_rate_reduce_scatter_fp16_16rank_h100_nvl:
+    value: 191827.3
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for reduce_scatter/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_reduce_scatter_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_reduce_scatter_fp16_16rank_h100.
+- collective_transition_rate_reduce_scatter_fp16_16rank_h100_nvl:
+    value: 176000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for reduce_scatter/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_reduce_scatter_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_reduce_scatter_fp16_16rank_h100.
+- collective_floor_reduce_scatter_int8_16rank_h100_nvl:
+    value: 17.15
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for reduce_scatter/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_reduce_scatter_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_reduce_scatter_int8_16rank_h100.
+- collective_peak_rate_reduce_scatter_int8_16rank_h100_nvl:
+    value: 374954.4
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for reduce_scatter/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_reduce_scatter_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_reduce_scatter_int8_16rank_h100.
+- collective_transition_rate_reduce_scatter_int8_16rank_h100_nvl:
+    value: 297500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for reduce_scatter/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_reduce_scatter_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_reduce_scatter_int8_16rank_h100.
+- collective_floor_alltoall_fp16_16rank_h100_nvl:
+    value: 8.76
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for alltoall/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_alltoall_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_alltoall_fp16_16rank_h100.
+- collective_peak_rate_alltoall_fp16_16rank_h100_nvl:
+    value: 180107.3
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for alltoall/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_alltoall_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_alltoall_fp16_16rank_h100.
+- collective_transition_rate_alltoall_fp16_16rank_h100_nvl:
+    value: 143000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for alltoall/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_alltoall_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_alltoall_fp16_16rank_h100.
+- collective_floor_alltoall_int8_16rank_h100_nvl:
+    value: 8.33
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for alltoall/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_alltoall_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_alltoall_int8_16rank_h100.
+- collective_peak_rate_alltoall_int8_16rank_h100_nvl:
+    value: 359866.8
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for alltoall/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_alltoall_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_alltoall_int8_16rank_h100.
+- collective_transition_rate_alltoall_int8_16rank_h100_nvl:
+    value: 285000.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for alltoall/int8 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_alltoall_int8_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_alltoall_int8_16rank_h100.
+- collective_floor_all_reduce_fp16_16rank_h100_nvl:
+    value: 3.62
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_reduce/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_fp16_16rank_h100.
+- collective_peak_rate_all_reduce_fp16_16rank_h100_nvl:
+    value: 115057.5
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_reduce/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_fp16_16rank_h100.
+- collective_transition_rate_all_reduce_fp16_16rank_h100_nvl:
+    value: 108500.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: Extrapolated from this part's own measured (2, 4, 8) floors for all_reduce/fp16 in cost-model-collectives;
+        holdout-validated against gb200-nvl72, the only part with a measured 16-rank floor
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_fp16_16rank_h100
+      (method=assumed)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_fp16_16rank_h100.
+- collective_transition_rate_all_reduce_nccl_fp16_2rank_h100_nvl:
+    value: 121750.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (aisimulate 6fdf6fb6;
+        version column: 2.29.2), all_reduce, half, 2 ranks, 21 messages'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_nccl_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_nccl_fp16_2rank_h100.
+- collective_transition_rate_all_reduce_nccl_fp16_4rank_h100_nvl:
+    value: 100750.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (aisimulate 6fdf6fb6;
+        version column: 2.29.2), all_reduce, half, 4 ranks, 21 messages'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_nccl_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_nccl_fp16_4rank_h100.
+- collective_transition_rate_all_reduce_nccl_fp16_8rank_h100_nvl:
+    value: 91250.0
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (aisimulate 6fdf6fb6;
+        version column: 2.29.2), all_reduce, half, 8 ranks, 21 messages'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_transition_rate_all_reduce_nccl_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_transition_rate_all_reduce_nccl_fp16_8rank_h100.
+- collective_peak_rate_all_reduce_nccl_fp16_8rank_h100_nvl:
+    value: 127156.7
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (aisimulate 6fdf6fb6;
+        version column: 2.29.2), all_reduce, half, 8 ranks, 21 messages'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_nccl_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_nccl_fp16_8rank_h100.
+- collective_floor_all_reduce_nccl_fp16_8rank_h100_nvl:
+    value: 15.59
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (aisimulate 6fdf6fb6;
+        version column: 2.29.2), all_reduce, half, 8 ranks, 21 messages'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_nccl_fp16_8rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_nccl_fp16_8rank_h100.
+- collective_peak_rate_all_reduce_nccl_fp16_4rank_h100_nvl:
+    value: 116725.8
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (aisimulate 6fdf6fb6;
+        version column: 2.29.2), all_reduce, half, 4 ranks, 21 messages'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_nccl_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_nccl_fp16_4rank_h100.
+- collective_floor_all_reduce_nccl_fp16_4rank_h100_nvl:
+    value: 9.31
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (aisimulate 6fdf6fb6;
+        version column: 2.29.2), all_reduce, half, 4 ranks, 21 messages'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_nccl_fp16_4rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_nccl_fp16_4rank_h100.
+- collective_peak_rate_all_reduce_nccl_fp16_2rank_h100_nvl:
+    value: 159172.8
+    units: bytes_per_us
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (aisimulate 6fdf6fb6;
+        version column: 2.29.2), all_reduce, half, 2 ranks, 21 messages'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_peak_rate_all_reduce_nccl_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_peak_rate_all_reduce_nccl_fp16_2rank_h100.
+- collective_floor_all_reduce_nccl_fp16_2rank_h100_nvl:
+    value: 5.85
+    units: us_per_transfer
+    method: transferred
+    fitted: false
+    scope:
+      hardware:
+      - h100-nvl
+    sources:
+    - kind: model
+      cite: 'NVIDIA AISimulate systems/data/h100_sxm/comm/nccl/2.29.2/nccl_perf.parquet (aisimulate 6fdf6fb6;
+        version column: 2.29.2), all_reduce, half, 2 ranks, 21 messages'
+      role: primary
+    transferred_from: hardware=h100 (H100 SXM5 80GB); stock entry collective_floor_all_reduce_nccl_fp16_2rank_h100
+      (method=measured)
+    transfer_rule: Unscaled H100 SXM5 to H100 NVL transfer on GH100/SM90.
+    rationale: Unscaled GH100/SM90 transfer from stock H100 SXM5 collective_floor_all_reduce_nccl_fp16_2rank_h100.
