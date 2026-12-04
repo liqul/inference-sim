@@ -94,3 +94,19 @@ Because `--registry-overlay` is repeatable and merges entries by `(set, name, sc
 ### Note on Upstream v0.22.0 `hideGEMMCompute`
 
 Upstream BLIS v0.22.0 introduced `hideGEMMCompute` for dense BF16 models (`max(gemmSM, gemmHBM)` instead of `gemmSM + gemmHBM`). That lowers the dense BF16 decode device baseline relative to pre-v0.22.0 fits (e.g., Qwen2.5-7B FULL TP1/TP2 decode falls from 8.672 / 5.286 ms to 5.954 / 3.925 ms, and memory-bound BF16 FULL decode is no longer shifted by `E2-op-abs`'s compute ramp while prefill TTFT still is). The per-op ledger conserves `hideGEMMCompute` exactly, and both `E1-op-abs` and `E2-op-abs` preserve the expected TP ranking (TP1 wins eager, TP2 wins FULL replay) on both Qwen2.5-7B-Instruct and Mistral-Nemo-Instruct-2407.
+
+## Maintenance & Upstream Strategy
+
+- **Branch hygiene:** Keep `main` tracking upstream `inference-sim/inference-sim:main` untouched and periodically rebase `eager-op-max` onto upstream releases to pick up cost-model improvements cleanly (for example, `v0.22.0` already added `hideGEMMCompute`).
+- **Stay isolated until gates are met:** Keep `eager-op-max` on `liqul/inference-sim` (no premature full upstream PR) until:
+  1. DeepSeek-V4.1 (`2d11219`) `c32` mixed-step behavior is re-anchored and verified under per-op `max`.
+  2. `TP4` and cross-architecture scaling are validated.
+  3. `v0.22.0+` tariffs are re-anchored on the updated `hideGEMMCompute` baseline.
+- **Upstream engagement order:** Open a concise upstream issue on `inference-sim/inference-sim` referencing `#2389`, `#2393`, and `blis-latency-kernel` `2d11219` to align with maintainers on per-op `max` composition and split eager AllReduce tariffs before submitting a full PR. Track Qwen2.5's missing `replicated: true` RMSNorm graph tag separately as a small standalone fix.
+- **Rebase recipe** (with `upstream` → `inference-sim/inference-sim` and `origin` → `liqul/inference-sim`):
+
+```bash
+git checkout eager-op-max
+git fetch upstream && git rebase upstream/main
+git push --force-with-lease origin eager-op-max
+```
