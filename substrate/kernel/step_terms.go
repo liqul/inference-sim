@@ -351,6 +351,9 @@ func (k *Kernel) priceHead(head price.PlannedLayer, s *stepShape,
 	mhcSM, mhcBytes := k.mhcSeconds(&head, s, k.layout.ModelSequenceParallel)
 	elementwise = math.Max(elementwise-mhcBytes, 0)
 	headSM += mhcSM
+	if s.ledger != nil {
+		k.billElements(&head, s, true)
+	}
 	for _, g := range head.DenseGEMMs {
 		div := k.tp
 		if g.Replicated {
@@ -360,20 +363,25 @@ func (k *Kernel) priceHead(head price.PlannedLayer, s *stepShape,
 		fit := k.fit(g.Format, false)
 		rows := s.logitsRows
 		if eff := price.Efficiency(rows, fit.epsMax, fit.mHalf); eff > 0 {
-			headSM += rows * g.FLOPsPerToken / div / (fit.peak * eff) * s.smDerate
+			d := rows * g.FLOPsPerToken / div / (fit.peak * eff) * s.smDerate
+			headSM += d
+			s.bill(&head, "head-gemm", g.LaunchUnits, false, d+g.WeightReadBytes/div/k.hbmBytesPerSecond)
 		}
 	}
 	headHBM := (weightBytes + elementwise) / k.hbmBytesPerSecond
 	var onNode, crossNode float64
 	for _, c := range head.Collectives {
+		before := onNode + crossNode
 		key := collKey{Op: c.Op, Group: c.Group}
 		if k.crossesNodes(key) {
 			crossNode += k.collectiveSeconds(key, s.tokensF*c.BytesPerToken*k.spanFor(key))
 		} else {
 			onNode += k.collectiveSeconds(key, s.tokensF*c.BytesPerToken)
 		}
+		s.bill(&head, "head-"+string(c.Op), 1, c.Op == model.OpAllReduce && c.Group == price.GroupTP, onNode+crossNode-before)
 	}
 	gOn, gCross := k.logitsGather(head, s.logitsRows)
+	s.bill(&head, "logits-gather", 0, false, gOn+gCross)
 	onNode += gOn
 	crossNode += gCross
 	perResource[idxSM] += headSM

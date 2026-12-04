@@ -244,6 +244,10 @@ func (k *Kernel) priceDraft(b kernel.Batch, s *stepShape,
 	// (Batch.DraftPaddedTokens): they run the GEMMs and the MoE paths, and no attention.
 	pass.PadTokens = max(b.DraftPaddedTokens-len(drafting)*positions, 0)
 	ps := k.shapeOf(pass)
+	ps.ledger, ps.copies = s.ledger, passes
+	if k.draftFirstPass {
+		ps.copies--
+	}
 	one := []layerKV{{}}
 	var per acct
 	t := k.priceLayers(d.Layers, nil, k.draftLayerKV, &ps, &per)
@@ -254,12 +258,14 @@ func (k *Kernel) priceDraft(b kernel.Batch, s *stepShape,
 	// scheduled tokens has been charged above for these, so one pass fewer is charged here.
 	tBody, perBody := t, per
 	if d.Head.Count > 0 {
+		ps.copies = passes
 		t += k.priceLayers([]price.PlannedLayer{d.Head}, nil, one, &ps, &per)
 	}
 	// The draft's logits are gathered like the target's, over every draft row
 	// (compute_draft_logits, vllm/models/deepseek_v41/nvidia/dspark.py:341-347 at v0.31.0).
 	if d.Head.Count > 0 {
 		on, cross := k.logitsGather(d.Head, ps.tokensF)
+		ps.bill(&d.Head, "draft-logits-gather", 0, false, on+cross)
 		per[idxNVLink] += on
 		per[idxNIC] += cross
 		per[clsCollectives] += on + cross
@@ -287,6 +293,7 @@ func (k *Kernel) priceDraft(b kernel.Batch, s *stepShape,
 		}
 		seq := kernel.Batch{Reqs: drafting, DecodeThreshold: 1, SMBudget: b.SMBudget}
 		ss := k.shapeOf(seq)
+		ss.ledger, ss.copies = s.ledger, n
 		var per acct
 		t := k.priceLayers([]price.PlannedLayer{d.SequentialHead}, nil, one, &ss, &per)
 		overlap += float64(n) * t

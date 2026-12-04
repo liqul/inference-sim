@@ -242,11 +242,18 @@ func lower(in Input, eng vllmsettings.Settings, g *model.Graph, sp *model.Specul
 	}
 	var ar []plan.Override
 	lay.CustomAllReduce, ar = customAllReduce(eng, lay, c.rackIsOneDomain, in.Rules)
+	explicitAR, err := explicitAllReduce(eng, lay)
+	if err != nil {
+		return nil, err
+	}
+	if explicitAR != plan.AllReduceUnstated {
+		lay.CustomAllReduce = explicitAR.UsesSMs()
+	}
 	for _, o := range ar {
 		override(o.Field, o.Requested, o.Resolved, o.Reason)
 	}
 	p.Collectives = plan.CollectivePlan{SequenceParallelMoE: lay.SequenceParallelMoE,
-		SequenceParallelModel: lay.ModelSequenceParallel}
+		SequenceParallelModel: lay.ModelSequenceParallel, AllReduce: explicitAR}
 	targetKinds, draftKinds := g.LayerKinds, []model.LayerKind(nil)
 	if in.Draft != nil {
 		targetKinds, draftKinds = withoutSpeculatorKinds(g), c.speculatorKinds

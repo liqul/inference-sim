@@ -87,6 +87,8 @@ func TestOfFillsEverySetting(t *testing.T) {
 		e.Env = map[string]string{}
 	}
 	e.Env["CUDA_LAUNCH_BLOCKING"] = "1"
+	e.Env["VLLM_ALLREDUCE_USE_FLASHINFER"] = "1"
+	e.Env["VLLM_FLASHINFER_ALLREDUCE_BACKEND"] = "trtllm"
 	var missing []string
 	zeroes(reflect.ValueOf(Of(e)), "Settings", &missing)
 	noKey := map[string]bool{

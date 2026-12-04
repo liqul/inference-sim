@@ -53,6 +53,8 @@ type Settings struct {
 	All2AllBackend         string
 	AllReduceBackend       string
 	DisableCustomAllReduce *bool
+	FlashInferAllReduce    *string
+	FlashInferARBackend    *string
 
 	CUDAGraphMode string
 	// EnforceEager is model_config.enforce_eager: no CUDA graph, whatever CUDAGraphMode states.
@@ -140,6 +142,12 @@ func (m MaxModelLen) Stated() (int, bool) {
 // Clone is a deep copy: a caller editing the settings it passed does not change a lowering
 // already made from them.
 func (s Settings) Clone() Settings {
+	for _, value := range []**string{&s.FlashInferAllReduce, &s.FlashInferARBackend} {
+		if *value != nil {
+			v := **value
+			*value = &v
+		}
+	}
 	for _, b := range []**bool{&s.EnablePrefixCaching, &s.AsyncScheduling, &s.DisableCascadeAttn,
 		&s.DisableCustomAllReduce, &s.DCPQReplicate, &s.LanguageModelOnly} {
 		if *b != nil {
@@ -212,6 +220,12 @@ func Of(e engineconfig.Engine) Settings {
 		DCPKVCacheInterleaveSize: e.DCPKVCacheInterleaveSize,
 		Frontend:                 string(e.Frontend),
 		LaunchBlocking:           e.Env["CUDA_LAUNCH_BLOCKING"] == "1",
+	}
+	if value, ok := e.Env["VLLM_ALLREDUCE_USE_FLASHINFER"]; ok {
+		s.FlashInferAllReduce = &value
+	}
+	if value, ok := e.Env["VLLM_FLASHINFER_ALLREDUCE_BACKEND"]; ok {
+		s.FlashInferARBackend = &value
 	}
 	if e.DBO != nil {
 		s.DBO = &DBO{Enabled: e.DBO.Enabled}

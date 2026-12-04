@@ -85,6 +85,7 @@ type DraftPlan struct {
 // PlannedGEMM is one dense GEMM's shape and the per-token work it contributes, so a
 // shape-aware efficiency can be weighted by the work each shape carries.
 type PlannedGEMM struct {
+	LaunchUnits   int
 	N, K          int
 	FLOPsPerToken float64
 	// ShardN is true when tensor parallelism splits the OUTPUT width rather than the
@@ -171,10 +172,19 @@ type PlanOptions struct {
 	TokenSharded func(model.Node) bool
 }
 
+// ElementOp records one planned elementwise op for per-op eager composition accounting.
+type ElementOp struct {
+	Bytes                    float64
+	Replicated, TokenSharded bool
+	ContextIndex, MHCIndex   int
+}
+
 // PlannedLayer is one layer kind with its multiplicity and its pre-summed work.
 type PlannedLayer struct {
-	ID    string
-	Count int
+	ElementOps                                         []ElementOp
+	GroupedLaunches, SharedLaunches, RecurrentLaunches int
+	ID                                                 string
+	Count                                              int
 
 	// DenseFLOPsPerToken is the projection and dense-MLP work for one token, summed over
 	// every GEMM in the layer. A step multiplies it by the token count.
@@ -375,6 +385,7 @@ type PlannedContext struct {
 
 // PlannedGather is one table lookup.
 type PlannedGather struct {
+	LaunchUnits      int
 	Rows             int64
 	RowBytes         int
 	RowsPerToken     int
@@ -845,7 +856,8 @@ func planNodes(section string, nodes []model.Node, em Emitter, o PlanOptions,
 				resident += biasBytes(n, float64(n.N))
 			}
 			g := PlannedGEMM{
-				N: n.N, K: n.K, FLOPsPerToken: f, ShardN: shardN,
+				LaunchUnits: launches,
+				N:           n.N, K: n.K, FLOPsPerToken: f, ShardN: shardN,
 				Replicated: layout == plan.TPReplicated, TokenSharded: tokenSharded,
 				WeightBytes: resident, WeightReadBytes: read, Format: o.Format(n),
 				MHCFn:  mhcFn.MatchString(n.Role),
@@ -885,6 +897,7 @@ func planNodes(section string, nodes []model.Node, em Emitter, o PlanOptions,
 					prev.FLOPsPerToken += g.FLOPsPerToken
 					prev.WeightBytes += g.WeightBytes
 					prev.WeightReadBytes += g.WeightReadBytes
+					prev.LaunchUnits += launches
 					fusable = wasFusable
 					merged = true
 				}
@@ -902,6 +915,7 @@ func planNodes(section string, nodes []model.Node, em Emitter, o PlanOptions,
 		case model.OpGroupedGEMM:
 			ew := o.WeightBytesPerParam(n)
 			if n.IsSharedExpert() {
+				pl.SharedLaunches += launches
 				// A shared expert stated as its own node -- the only way the schema can give
 				// it a dtype of its own, as DeepSeek-V4.1's MXFP8 shared expert beside its
 				// MXFP4 routed ones and Nemotron-3-Ultra's FP8 one beside NVFP4 need. It is
@@ -942,6 +956,7 @@ func planNodes(section string, nodes []model.Node, em Emitter, o PlanOptions,
 			// A routed expert's bias: N for each of the gate and the up projection, K for the down.
 			pl.ExpertBiasShardedBytesPerExpert += biasBytes(n, float64(2*n.N))
 			pl.ExpertBiasReplicatedBytesPerExpert += biasBytes(n, float64(n.K))
+			pl.GroupedLaunches += launches
 			pl.TopK = max(pl.TopK, n.TopK)
 			pl.Experts = max(pl.Experts, n.Experts)
 			pl.ExpertInner = max(pl.ExpertInner, n.N)
@@ -990,6 +1005,7 @@ func planNodes(section string, nodes []model.Node, em Emitter, o PlanOptions,
 				pl.AttnCaches = caches
 			}
 		case model.OpRecurrentUpdate:
+			pl.RecurrentLaunches += launches
 			pl.RecurrentKind = n.RecurrentKind
 			pl.RecurrentStateBytes += recurrentBytes(n, o.StateBytes)
 			heads := n.NumHeads
@@ -1019,6 +1035,14 @@ func planNodes(section string, nodes []model.Node, em Emitter, o PlanOptions,
 			if n.PerTokens > 1 {
 				b /= float64(n.PerTokens)
 			}
+			ci, mi := -1, -1
+			if n.Context != nil {
+				ci = len(pl.Context)
+			}
+			if strings.HasPrefix(n.Role, "mhc_") {
+				mi = len(pl.MHC)
+			}
+			pl.ElementOps = append(pl.ElementOps, ElementOp{b, layout == plan.TPReplicated, tokenSharded, ci, mi})
 			if strings.HasPrefix(n.Role, "mhc_") {
 				pl.MHC = append(pl.MHC, PlannedMHC{
 					Pre: strings.HasSuffix(n.Role, "_pre"), Post: strings.Contains(n.Role, "post"),
@@ -1051,7 +1075,8 @@ func planNodes(section string, nodes []model.Node, em Emitter, o PlanOptions,
 			}
 		case model.OpGather:
 			pl.Gathers = append(pl.Gathers, PlannedGather{
-				Rows: n.Rows, RowBytes: n.RowBytes, RowsPerToken: n.RowsPerToken,
+				LaunchUnits: launches,
+				Rows:        n.Rows, RowBytes: n.RowBytes, RowsPerToken: n.RowsPerToken,
 				OutBytesPerToken: n.OutBytesPerToken, Residency: n.Residency.Effective(),
 				Control: n.ResidencyControl, Shard: n.Shard.Effective(),
 				Aliased: n.Aliases != "", TokenSharded: tokenSharded, Role: n.Role,

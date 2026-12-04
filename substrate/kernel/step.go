@@ -15,6 +15,8 @@ import (
 // once per step and priced against the target's layers and, when the deployment
 // speculates, against the drafter's.
 type stepShape struct {
+	ledger *opLedger
+	copies int
 	// tokens is the token count this rank runs a forward over, raw the batch's own
 	// requests' tokens. tokens includes the data-parallel lockstep pad (Batch.PadTokens),
 	// which runs every layer's GEMMs, collectives and experts; attnTokensF is tokens
@@ -298,6 +300,10 @@ func (k *Kernel) priceStep(b, drafted kernel.Batch,
 		}
 	}
 	s := k.shapeOf(b)
+	if !s.graphed && k.launchBlocking == 0 && (k.composition == "op" || k.audit != nil) {
+		s.ledger = &opLedger{k: k}
+		s.copies = 1
+	}
 
 	// Composed PER LAYER, not once over the whole step.
 	//
@@ -339,7 +345,13 @@ func (k *Kernel) priceStep(b, drafted kernel.Batch,
 	// with itself, and its work is not hidden behind a stage the way device work is. Per
 	// kernel dispatch joins it, for the same reason — a kernel cannot run before it has
 	// been dispatched.
-	host := k.hostPerStepSplit(b, drafted, draftKernels) + seconds(k.launchSeconds(b, draftKernels))
+	issue := k.hostPerStepSplit(b, drafted, draftKernels)
+	dispatch := seconds(k.launchSeconds(b, draftKernels))
+	if !s.graphed && k.launchBlocking == 0 && (k.composition != "" || k.audit != nil) {
+		device, _ := summarize(&perResource, nil)
+		issue = k.composeIssue(device, issue, dispatch, s.ledger, k.stepKernels(b)+draftKernels)
+	}
+	host := issue + dispatch
 	perResource[idxHost] = host.Seconds()
 
 	// The breakdown map is the only thing that can allocate here. A caller that supplied
@@ -449,11 +461,18 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 		// parallelism a token-sharded one over its ceil(tokens / tp) rows with its whole
 		// weight. Where the registry carries no shape-aware ramp for a format, the GEMM is
 		// priced on its token ramp, which is what that format always was.
+		type denseBill struct {
+			kind   string
+			units  int
+			sm, wb float64
+		}
+		var denseBills []denseBill
 		for gi := range l.DenseGEMMs {
 			g := &l.DenseGEMMs[gi]
 			// A hyper-connection mixing GEMM is inside the measured mHC pre form, which
 			// times the TF32 prenorm GEMM with the kernel (see mhcSeconds).
 			if g.MHCFn && k.mhcPre.rate > 0 {
+				s.bill(l, "mhc-fused-gemm", g.LaunchUnits, false, 0)
 				continue
 			}
 			var fit gemmFit
@@ -489,7 +508,8 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 			default:
 				kk /= k.tp
 			}
-			weightBytes += g.WeightReadBytes / div
+			wb := g.WeightReadBytes / div
+			weightBytes += wb
 			if g.Format.DType != model.DTypeBF16 || g.Format.ScaleElements != 0 {
 				notBF16 = true
 			}
@@ -499,13 +519,20 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 					fit.epsMax, fit.mHalf, fit.nHalf, fit.kHalf)
 			}
 			if eff <= 0 {
+				if s.ledger != nil {
+					denseBills = append(denseBills, denseBill{kind: "gemm", units: g.LaunchUnits, wb: wb})
+				}
 				continue
 			}
 			peak := fit.peak
 			if fit.smallPeak > 0 && rows <= fit.smallRows {
 				peak = fit.smallPeak
 			}
-			denseShapedSeconds += rows * g.FLOPsPerToken / div / (peak * eff)
+			gsec := rows * g.FLOPsPerToken / div / (peak * eff)
+			denseShapedSeconds += gsec
+			if s.ledger != nil {
+				denseBills = append(denseBills, denseBill{kind: "gemm", units: g.LaunchUnits, sm: gsec * smDerate, wb: wb})
+			}
 		}
 
 		// A latent layer's prefill expands the cached latents it attends over through kv_b_proj, which the absorbed
@@ -515,7 +542,11 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 			if fits != nil {
 				gfits = fits[i]
 			}
-			denseShapedSeconds += k.mlaContextExpandSeconds(l, gfits, ctx)
+			extra := k.mlaContextExpandSeconds(l, gfits, ctx)
+			denseShapedSeconds += extra
+			if s.ledger != nil {
+				denseBills = append(denseBills, denseBill{kind: "mla-context-expand", sm: extra * smDerate})
+			}
 		}
 
 		if l.ExpertFLOPsPerTokenPerExpert > 0 {
@@ -586,6 +617,7 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 				rankExp
 		}
 		if l.SharedExpertFLOPsPerToken > 0 {
+			previous := denseShapedSeconds
 			// A shared expert is dense: every token pays it, sharded like any projection --
 			// or, under the model's own sequence parallelism where the graph says so, run on
 			// the rank's token shard with its whole weight, as DeepSeek-V4.1's is.
@@ -598,7 +630,11 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 				denseShapedSeconds += rows * l.SharedExpertFLOPsPerToken / div /
 					(fit.peak * eff)
 			}
-			weightBytes += l.SharedExpertWeightBytes / div
+			sharedWB := l.SharedExpertWeightBytes / div
+			weightBytes += sharedWB
+			if s.ledger != nil {
+				denseBills = append(denseBills, denseBill{kind: "shared-expert", units: l.SharedLaunches, sm: (denseShapedSeconds - previous) * smDerate, wb: sharedWB})
+			}
 		}
 
 		// Attention is priced by its own measured form, not from FLOPs.
@@ -717,9 +753,18 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 			// Charged to HBM like the primary decode term. Omitting it made selection
 			// free, which understates every block-sparse layer -- on MiniMax-M3 the
 			// dropped read is 0.94x the attention read at 8K context and 15x at 131K.
+			prevAtt := 0.0
+			attPrice := func() float64 {
+				return attnSeconds + attnSMSeconds + kvBytes/k.hbmBytesPerSecond + flops/(k.computeFLOPsPerSecond*price.Efficiency(tokensF, k.epsMax, k.mHalf))*smDerate
+			}
 			for _, a := range l.Attentions {
 				if a.HoldsKV {
 					continue
+				}
+				if s.ledger != nil {
+					now := attPrice()
+					s.bill(l, "attention", 2, false, now-prevAtt)
+					prevAtt = now
 				}
 				// The scorer's prefill: every prefill query scores every compressed
 				// position it can see, over the scorer's own heads (fp8_fp4_mqa_logits,
@@ -824,6 +869,13 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 				}
 				charge(tokens * perToken)
 			}
+			if s.ledger != nil {
+				last := attPrice() - prevAtt
+				if kvFallback {
+					last += k.decodeReadBytes(l, kv, i, s) / k.hbmBytesPerSecond
+				}
+				s.bill(l, "attention", 2, false, last)
+			}
 		}
 		// Elementwise traffic divides as its node is laid out: sharded nodes over tp,
 		// replicated ones not at all, and a replicated node on the model's token shard over
@@ -841,6 +893,15 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 		elementwise += k.mlaContextBytes(l, kv[i].perToken, s)
 		gatherBytes, hostSeconds := k.gatherTraffic(l, s)
 		elementwise += gatherBytes
+		if s.ledger != nil {
+			k.billElements(l, s, false)
+			s.bill(l, "mla-context", 0, false, k.mlaContextBytes(l, kv[i].perToken, s)/k.hbmBytesPerSecond)
+			for j := range l.Gathers {
+				part := price.PlannedLayer{Gathers: l.Gathers[j : j+1]}
+				gb, gs := k.gatherTraffic(&part, s)
+				s.bill(l, "gather", l.Gathers[j].LaunchUnits, false, gb/k.hbmBytesPerSecond+gs)
+			}
+		}
 
 		// A recurrent state update, priced by its own measured floor and rate. The cost
 		// model charged this at zero, which omits a real term on a hybrid stack: the
@@ -864,6 +925,7 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 		// over a second. See recurrentSeconds.
 		if l.RecurrentKind != "" {
 			recurrentSeconds += k.recurrentSeconds(l, s)
+			s.bill(l, "recurrent", l.RecurrentLaunches, false, recurrentSeconds)
 		}
 
 		// One layer's KV read. Only charged here when attention has no measured form for
@@ -903,10 +965,12 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 		// step, instead of from HBM: the dense weights this step reads and the routed experts it
 		// touches, for the share of this layer kind's layers that are offloaded. The read is inside
 		// the layer's kernels, so it composes with the layer's compute as every HBM read does.
-		if f := k.offloadShare(i); f > 0 {
-			hostSeconds += f * (weightBytes + routedWeightBytes) / k.hostBytesPerSecond
-			weightBytes *= 1 - f
-			routedWeightBytes *= 1 - f
+		offloadFrac := k.offloadShare(i)
+		origRoutedWB := routedWeightBytes
+		if offloadFrac > 0 {
+			hostSeconds += offloadFrac * (weightBytes + routedWeightBytes) / k.hostBytesPerSecond
+			weightBytes *= 1 - offloadFrac
+			routedWeightBytes *= 1 - offloadFrac
 		}
 		ramp := price.Efficiency(tokensF, k.epsMax, k.mHalf)
 		denseSM := flops/(k.computeFLOPsPerSecond*ramp)*smDerate +
@@ -954,6 +1018,13 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 		}
 		routedHBM := routedWeightBytes / k.hbmBytesPerSecond
 		routed := routedSM + routedHBM
+		if l.GroupedLaunches > 0 {
+			routedUVA := 0.0
+			if offloadFrac > 0 {
+				routedUVA = offloadFrac * origRoutedWB / k.hostBytesPerSecond
+			}
+			s.bill(l, "grouped-expert", l.GroupedLaunches, false, routed+routedUVA)
+		}
 
 		// Each half of the routed cost is charged to the resource that actually does it, so
 		// the per-resource breakdown remains a true account of where time went: the compute
@@ -1008,7 +1079,13 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 				elapsed = k.collectiveSeconds(key, bytes)
 				onNode += elapsed
 			}
+			u := 1
+			if c.Op == model.OpAll2All {
+				u = 2
+			}
+			s.bill(l, string(c.Op), u, c.Op == model.OpAllReduce && c.Group == price.GroupTP, elapsed)
 		}
+		s.bill(l, "decode-column-gather", 0, false, shardGatherOn+shardGatherCross)
 
 		// Decode-context parallelism's own collectives, which no model graph can emit.
 		//
@@ -1048,11 +1125,13 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 				on, cross := k.dcpDecodeCollectives(l, rows)
 				onNode += on
 				crossNode += cross
+				s.bill(l, "dcp-decode", 0, false, on+cross)
 			}
 			if latentAttention(l.AttnKind) && len(s.prefills) > 0 {
 				on, cross := k.dcpPrefillContextGathers(l, s.prefills)
 				onNode += on
 				crossNode += cross
+				s.bill(l, "dcp-prefill-context", 0, false, on+cross)
 			}
 		}
 
@@ -1070,6 +1149,7 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 			on, cross := k.pcpPrefillGathers(l, s.prefillTokens)
 			onNode += on
 			crossNode += cross
+			s.bill(l, "pcp-prefill", 0, false, on+cross)
 		}
 
 		// Max across resources within the layer, summed over the layers of this kind --
@@ -1099,11 +1179,24 @@ func (k *Kernel) priceLayers(layers []price.PlannedLayer, fits [][]gemmFit, kv [
 		// floor is fitted. Layers of models with routed experts stay summed: their step edge was chosen on whole-forward MoE measurements, and host_launch_per_kernel (3.2 us on Hopper from
 		// two MoE runs; 2.6 on B200, 2.25 on B300 from the committed kernel's TPOT on MoE fit units) and the V4 eager entries were fitted end to end under the sum. Refits: L18b.
 		smNo, hbmNo := sm, hbm
+		smFactor, hbmFactor := 1.0, 1.0
 		if gemmSM, gemmHBM := denseShapedSeconds*smDerate, weightBytes/k.hbmBytesPerSecond; k.hideGEMMCompute && !notBF16 && !k.gemmComputeNotHidden && gemmSM > 0 && gemmHBM > 0 {
 			if gemmSM <= gemmHBM {
 				smNo -= gemmSM
+				smFactor = 0
 			} else {
 				hbmNo -= gemmHBM
+				hbmFactor = 0
+			}
+		}
+		if s.ledger != nil {
+			for _, db := range denseBills {
+				hbmSec := (1 - offloadFrac) * db.wb / k.hbmBytesPerSecond
+				uvaSec := 0.0
+				if offloadFrac > 0 {
+					uvaSec = offloadFrac * db.wb / k.hostBytesPerSecond
+				}
+				s.bill(l, db.kind, db.units, false, smFactor*db.sm+hbmFactor*hbmSec+uvaSec)
 			}
 		}
 		perResource[idxSM] += count * smNo

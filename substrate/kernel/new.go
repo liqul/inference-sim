@@ -493,6 +493,9 @@ func construct(in Inputs) (*Kernel, error) {
 	}
 
 	k.asyncScheduling = k.low.InFlight > 1
+	if err := k.configureComposition(); err != nil {
+		return nil, err
+	}
 	if err := k.lift(coeffs, in.Model, cacheBytes); err != nil {
 		return nil, err
 	}
@@ -830,7 +833,15 @@ func (k *Kernel) lift(c *resolve.Coefficients, g *model.Graph, cacheBytes float6
 	k.layerFits = make([][]gemmFit, len(k.plan.Layers))
 	for i, l := range k.plan.Layers {
 		for _, g := range l.DenseGEMMs {
-			k.layerFits[i] = append(k.layerFits[i], k.fits[fitKey{g.Format, false, g.Router}])
+			f := k.fits[fitKey{g.Format, false, g.Router}]
+			if g.Format.DType == model.DTypeBF16 && g.Format.ScaleElements == 0 && !g.Router && c.Has("gemm_eps_max_decoder_bf16") {
+				// A decoder-only ramp must not change the vocabulary head's row fit.
+				f, err = k.liftFit(c, fitSpec{suffix: "decoder_bf16", peak: f.peak})
+				if err != nil {
+					return err
+				}
+			}
+			k.layerFits[i] = append(k.layerFits[i], f)
 		}
 	}
 
@@ -1052,6 +1063,9 @@ func (k *Kernel) lift(c *resolve.Coefficients, g *model.Graph, cacheBytes float6
 	} else {
 		k.launchEager = time.Duration(k.optional(c, "host_launch_eager_per_layer", true,
 			hostWithout("eager launch cost")) * float64(time.Microsecond))
+	}
+	if err := k.liftEagerReductions(c); err != nil {
+		return err
 	}
 	// The scheduler's per-request CPU cost (schedulerHost). Not needed: no registry carries
 	// a fitted value yet, and zero is how every deployment was priced before it existed.
@@ -1627,6 +1641,56 @@ func (k *Kernel) allReduceLane() string {
 		return "all_reduce"
 	}
 	return "all_reduce_" + string(k.allReduce)
+}
+
+// liftEagerReductions splits only surviving TP all-reduce launches in the target plan.
+// The optional price is per launch, not an additional price on top of launchEager.
+func (k *Kernel) liftEagerReductions(c *resolve.Coefficients) error {
+	if k.layout.TP < 2 {
+		return nil
+	}
+	const generic = "host_launch_eager_per_all_reduce"
+	lane := strings.TrimPrefix(k.allReduceLane(), "all_reduce_")
+	if lane == "all_reduce" {
+		lane = string(plan.AllReduceCustom)
+	}
+	name := generic + "_" + lane
+	if !c.Has(name) {
+		name = generic
+	}
+	if !c.Has(name) {
+		return nil
+	}
+	if k.layout.PP > 1 || k.plan.Draft != nil || len(k.low.Launches) != 0 || k.plan.PrefillOnlyKernels != 0 {
+		return fmt.Errorf("%s: split eager pricing requires a fixed single-stage target launch plan without a drafter", name)
+	}
+	count := func(l price.PlannedLayer) int {
+		n := 0
+		for _, x := range l.Collectives {
+			if x.Group == price.GroupTP && x.Op == model.OpAllReduce {
+				n += l.Count
+			}
+		}
+		return n
+	}
+	n := count(k.plan.Head) + count(k.plan.Embedding)
+	for _, l := range k.plan.Layers {
+		n += count(l)
+	}
+	if n > k.plan.TotalKernels {
+		return fmt.Errorf("%s: %d TP reductions exceed %d planned launches", name, n, k.plan.TotalKernels)
+	}
+	if n != 0 {
+		us, err := c.Value(name)
+		if err != nil {
+			return err
+		}
+		if us < 0 || math.IsNaN(us) || math.IsInf(us, 0) || us >= float64(math.MaxInt64)/float64(time.Microsecond) {
+			return fmt.Errorf("%s: invalid microseconds per launch %g", name, us)
+		}
+		k.eagerTPReductions, k.launchEagerAllReduce = n, time.Duration(math.Round(us*float64(time.Microsecond)))
+	}
+	return nil
 }
 
 // collectiveTriple is one collective's measured floor, peak rate and transition rate in the lane

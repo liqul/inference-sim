@@ -49,6 +49,9 @@ const scorerKernel = "block_index_scores"
 
 // Kernel prices one deployment. Obtain one from New; the zero value is not usable.
 type Kernel struct {
+	composition string
+	blendAlpha  float64
+	audit       *CompositionBasis
 	// multiHeadMLAPrefill is whether this engine prefills a dense latent layer in the multi-head form
 	// (the graph's prefill widths and the cached latents' re-expansion): vLLM does, for every dense MLA
 	// backend (MLACommonImpl.forward_mha, v0.33.0). SGLang's choice depends on its backend, the cached
@@ -324,8 +327,10 @@ type Kernel struct {
 	outputTokenCost     time.Duration
 	completionCost      time.Duration
 	// launchEager is one kernel's launch with no graph captured.
-	launchEager     time.Duration
-	launchPerKernel time.Duration
+	launchEager          time.Duration
+	launchEagerAllReduce time.Duration
+	eagerTPReductions    int
+	launchPerKernel      time.Duration
 	// launchBlocking is the synchronisation round trip one host-side launch pays when the run
 	// states CUDA_LAUNCH_BLOCKING=1 (plan.Host.BlockingLaunch); zero otherwise.
 	launchBlocking time.Duration
@@ -1687,6 +1692,10 @@ func (k *Kernel) modeHost(mode graphMode, kernels int) time.Duration {
 		}
 		return time.Duration(float64(k.replayPerStep) * float64(k.plan.PiecewiseSegments()))
 	default:
+		if k.eagerTPReductions != 0 {
+			return time.Duration(kernels-k.eagerTPReductions)*k.launchEager +
+				time.Duration(k.eagerTPReductions)*k.launchEagerAllReduce
+		}
 		return time.Duration(float64(k.launchEager) * float64(kernels))
 	}
 }

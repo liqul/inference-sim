@@ -97,3 +97,30 @@ func customAllReduce(e vllmsettings.Settings, l layout, rackIsOneDomain bool,
 	}
 	return true, overrides
 }
+
+// explicitAllReduce represents a declared backend without inferring NVSwitch multicast.
+// Automatic topology-dependent selection remains outside this explicit path.
+func explicitAllReduce(e vllmsettings.Settings, l layout) (plan.AllReduceBackend, error) {
+	if e.FlashInferAllReduce == nil && e.FlashInferARBackend == nil {
+		return plan.AllReduceUnstated, nil
+	}
+	if e.FlashInferAllReduce != nil {
+		switch *e.FlashInferAllReduce {
+		case "0":
+			return plan.AllReduceUnstated, nil
+		case "1":
+		default:
+			return "", fmt.Errorf("VLLM_ALLREDUCE_USE_FLASHINFER: this explicit lowering supports only 0 or 1")
+		}
+	}
+	if e.FlashInferARBackend == nil || *e.FlashInferARBackend != "trtllm" {
+		return "", fmt.Errorf("VLLM_FLASHINFER_ALLREDUCE_BACKEND: explicit trtllm is required; automatic multicast capability is not modelled")
+	}
+	if e.AllReduceBackend != "" {
+		return "", fmt.Errorf("allreduce_backend conflicts with an explicit FlashInfer backend")
+	}
+	if l.GPUsPerNode <= 0 || l.TP > l.GPUsPerNode {
+		return "", fmt.Errorf("FlashInfer trtllm all-reduce requires the tensor-parallel group to fit in one node")
+	}
+	return plan.AllReduceFlashInferTRTLLM, nil
+}
